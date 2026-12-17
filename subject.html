@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subject Resources</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #17243a;
+}
+
+header {
+  background: #142b46;
+  color: white;
+  padding: 28px 7%;
+}
+
+header a {
+  color: #c8d8ec;
+  text-decoration: none;
+}
+
+header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.section {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 15px #17243a0b;
+}
+
+.section h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #e7ebf1;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.resource p {
+  margin: 5px 0 0;
+  color: #7b8797;
+  font-size: 13px;
+}
+
+.resource a {
+  background: #245b91;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.resource a:hover {
+  background: #173d65;
+}
+
+footer {
+  text-align: center;
+  color: #8290a0;
+  padding: 30px;
+  font-size: 13px;
+}
+
+@media(max-width:500px) {
+  .resource {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← Back to Home</a>
+  <h1 id="subjectName">Subject</h1>
+  <p id="subjectDescription">University Learning Resources</p>
+</header>
+
+<main class="container" id="content"></main>
+
+<footer>
+  University Learning Platform © 2026
+</footer>
+
+<script>
+
+// SUBJECTS DATABASE
+const subjects = {
+
+  biophysics: {
+    name: "Biophysics",
+    description: "Lectures, Tutorials and Practical Work",
+
+    sections: [
+      {
+        title: "📘 Lectures (Cours)",
+        files: [
+          {
+            name: "Introduction to Biophysics",
+            file: "resources/biophysics/cours1.pdf"
+          }
+        ]
+      },
+
+      {
+        title: "📝 Tutorials (TD)",
+        files: [
+          {
+            name: "Tutorial 1 - Diffusion and Osmosis",
+            file: "resources/biophysics/td1.pdf"
+          }
+        ]
+      },
+
+      {
+        title: "🔬 Practical Work (TP)",
+        files: []
+      }
+    ]
+  },
+
+  genetics: {
+    name: "Genetics",
+    description: "Genetics Study Materials",
+
+    sections: [
+      {
+        title: "📘 Lectures (Cours)",
+        files: [
+          {
+            name: "Genetics Introduction",
+            file: "resources/genetics/cours1.pdf"
+          }
+        ]
+      },
+
+      {
+        title: "📝 Tutorials (TD)",
+        files: []
+      },
+
+      {
+        title: "🔬 Practical Work (TP)",
+        files: []
+      }
+    ]
+  },
+
+  computer: {
+    name: "Computer Science",
+    description: "Computer Science Resources",
+
+    sections: [
+      {
+        title: "📘 Lectures (Cours)",
+        files: [
+          {
+            name: "Introduction",
+            file: "resources/computer-science/cours1.pdf"
+          }
+        ]
+      },
+
+      {
+        title: "📝 Tutorials (TD)",
+        files: []
+      },
+
+      {
+        title: "🔬 Practical Work (TP)",
+        files: []
+      }
+    ]
+  }
+
+};
+
+// GET SUBJECT FROM URL
+const params = new URLSearchParams(window.location.search);
+const subjectId = params.get("subject");
+
+const subject = subjects[subjectId];
+const content = document.getElementById("content");
+
+if (subject) {
+
+  document.title = subject.name + " - University Platform";
+
+  document.getElementById("subjectName").textContent =
+    subject.name;
+
+  document.getElementById("subjectDescription").textContent =
+    subject.description;
+
+  subject.sections.forEach(section => {
+
+    const box = document.createElement("section");
+    box.className = "section";
+
+    const heading = document.createElement("h2");
+    heading.textContent = section.title;
+    box.appendChild(heading);
+
+    if (section.files.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No resources available yet.";
+      box.appendChild(empty);
+    }
+
+    section.files.forEach(item => {
+
+      const resource = document.createElement("div");
+      resource.className = "resource";
+
+      const info = document.createElement("div");
+
+      const title = document.createElement("strong");
+      title.textContent = item.name;
+
+      const description = document.createElement("p");
+      description.textContent = "PDF Document";
+
+      info.appendChild(title);
+      info.appendChild(description);
+
+      const link = document.createElement("a");
+      link.href = item.file;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Open PDF ↗";
+
+      resource.appendChild(info);
+      resource.appendChild(link);
+
+      box.appendChild(resource);
+
+    });
+
+    content.appendChild(box);
+
+  });
+
+} else {
+
+  document.getElementById("subjectName").textContent =
+    "Subject Not Found";
+
+  content.textContent =
+    "Please return to the homepage and select a subject.";
+
+}
+
+</script>
+
+</body>
+</html>
