@@ -366,7 +366,7 @@ footer {
 <script type="module">
 
 import * as pdfjsLib from
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs';
 
 
 /* PDF FILE URL */
@@ -378,8 +378,7 @@ const PDF_URL =
 /* PDF WORKER */
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
-
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs';
 
 /* VARIABLES */
 
@@ -485,8 +484,22 @@ async function loadPDF() {
         status.textContent = 'جاري تحميل ملف PDF...';
 
         const loadingTask = pdfjsLib.getDocument({
-            url: PDF_URL
-        });
+
+    url: PDF_URL,
+
+    cMapUrl:
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/cmaps/',
+
+    cMapPacked: true,
+
+    standardFontDataUrl:
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/standard_fonts/',
+
+    useSystemFonts: true,
+
+    disableFontFace: false
+
+});
 
         pdfDoc = await loadingTask.promise;
 
