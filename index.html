@@ -239,7 +239,95 @@ input[type="search"]:focus, input[type="text"]:focus {
   background: #ffffff !important;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
+/* إصلاح شبكة المواد والموارد والامتحانات في الأسفل */
+#about,
+.about-grid,
+.features-grid,
+.resources-grid,
+.grid,
+.cards,
+.row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
 
+/* بطاقات الأعمدة الثلاثة (المواد الدراسية / الدروس والملخصات / الامتحانات) */
+#about > div,
+#about > article,
+#about > .card,
+.features-grid > *,
+.resources-grid > * {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06) !important;
+}
+
+#about > :nth-child(1) { border-top: 4px solid #2563eb !important; }
+#about > :nth-child(2) { border-top: 4px solid #059669 !important; }
+#about > :nth-child(3) { border-top: 4px solid #7c3aed !important; }
+
+/* تنسيق الروابط والقوائم داخل هذه البطاقات */
+#about a,
+.card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+#about ul,
+#about ol {
+  padding-right: 18px;
+  margin: 10px 0 0;
+}
+      /* تنسيق روابط شريط التنقل العلوي (الرئيسية، التخصصات، الموارد، حول الموقع) */
+header nav,
+.nav-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap;
+}
+
+header nav a,
+.nav-links a,
+.nav > a:not(.brand) {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 8px 16px !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #334155 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+header nav a:hover,
+.nav-links a:hover,
+.nav > a:not(.brand):hover {
+  color: #1d4ed8 !important;
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+header nav a:first-child,
+.nav-links a:first-child {
+  color: #1d4ed8 !important;
+  background: #eff6ff !important;
+}
   </style>
 
 </head>
