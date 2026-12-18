@@ -385,52 +385,6 @@ footer {
       font-size: 0.88rem;
     }
   }
-  <style>
-  .tab-panel, [data-panel], .panel { display: none; }
-  .tab-panel.active, [data-panel].active, .panel.active { display: block; }
-</style>
-
-<script>
-(function () {
-  const buttons = Array.from(document.querySelectorAll('.tabs button, .tab-btn, [role="tab"], button'));
-  const tabButtons = buttons.filter(btn =>
-    /الدرس الأصلي|الملخص|الترجمة العربية/i.test(btn.textContent || '')
-  );
-
-  const panels = Array.from(document.querySelectorAll('.tab-panel, .panel, [data-panel], #original, #summary, #translation, #arabic'));
-
-  if (!tabButtons.length || !panels.length) return;
-
-  function showTab(index) {
-    panels.forEach((panel, i) => {
-      const match =
-        panel.dataset.tab === tabButtons[index].dataset.tab ||
-        (index === 0 && /original|lesson|pdf/i.test(panel.id + ' ' + panel.className)) ||
-        (index === 1 && /summary|resume|ملخص/i.test(panel.id + ' ' + panel.className)) ||
-        (index === 2 && /trans|ar|arabic|ترجمة/i.test(panel.id + ' ' + panel.className)) ||
-        i === index;
-
-      panel.classList.toggle('active', match);
-      panel.style.display = match ? 'block' : 'none';
-    });
-
-    tabButtons.forEach((btn, i) => {
-      btn.classList.toggle('active', i === index);
-      btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
-    });
-  }
-
-  tabButtons.forEach((btn, i) => {
-    btn.type = 'button';
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      showTab(i);
-    });
-  });
-
-  showTab(0);
-})();
-</script>
 
 </style>
 
