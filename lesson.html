@@ -272,85 +272,130 @@
     </section>
   </main>
 
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const lessonParam = (params.get('lesson') || params.get('pdf') || '').trim();
-      const summaryParam = (params.get('summary') || '').trim();
-      const titleParam = (params.get('title') || '').trim();
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  // ضع مسار PDF الافتراضي هنا (مثال: 'pdfs/genetics-ch1.pdf')
+  const DEFAULT_PDF = 'resources/Genetucs/Chapter 01/Génétique des populations.pdf';
 
-      if (titleParam) {
-        document.title = titleParam + ' | University Hub';
-        const h1 = document.querySelector('.hero-header h1');
-        if (h1) h1.textContent = titleParam;
-      }
+  const params = new URLSearchParams(window.location.search);
+  const lessonUrl = (params.get('lesson') || params.get('pdf') || DEFAULT_PDF).trim();
+  const titleParam = (params.get('title') || '').trim();
 
-      // ربط ملف الدرس الأصلي (مع دعم رابط افتراضي آمن إذا لم يُمرر في الرابط)
-      const defaultPdf = 'resources/Genetics/Chapter 01/Génétique des populations.pdf';
-      const originalFrame = document.getElementById('original-frame');
-      const originalExternal = document.getElementById('original-external');
-      const originalStatus = document.getElementById('original-status');
+  if (titleParam) {
+    document.title = titleParam + ' | University Hub';
+    const h1 = document.querySelector('.hero-header h1');
+    if (h1) h1.textContent = titleParam;
+  }
 
-      if (lessonParam) {
-        const safeUrl = /^https?:\/\//i.test(lessonParam) ? lessonParam : encodeURI(lessonParam);
-        originalFrame.src = safeUrl;
-        originalExternal.href = safeUrl;
-        originalStatus.textContent = 'إذا لم يظهر ملف PDF داخل الإطار، اضغط "فتح PDF في نافذة جديدة".';
-      } else {
-        originalExternal.href = defaultPdf;
-        originalStatus.textContent = 'لم يتم تمرير رابط ملف الدرس في الرابط (?lesson=...)؛ يمكنك إضافة رابط PDF لكل درس عند الربط من subject.html.';
-      }
+  const externalLink = document.getElementById('original-external');
+  const statusEl = document.getElementById('original-status');
+  const canvas = document.getElementById('pdf-canvas');
+  const ctx = canvas.getContext('2d');
+  const pageInfo = document.getElementById('pdf-page-info');
+  const prevBtn = document.getElementById('pdf-prev');
+  const nextBtn = document.getElementById('pdf-next');
+  const zoomInBtn = document.getElementById('pdf-zoom-in');
+  const zoomOutBtn = document.getElementById('pdf-zoom-out');
 
-      // دعم ملخص PDF خارجي إذا تم تمريره عبر ?summary=
-      if (summaryParam) {
-        const safeSummary = /^https?:\/\//i.test(summaryParam) ? summaryParam : encodeURI(summaryParam);
-        const summaryFrame = document.getElementById('summary-frame');
-        const summaryExternal = document.getElementById('summary-external');
-        summaryFrame.src = safeSummary;
-        summaryFrame.style.display = 'block';
-        summaryExternal.href = safeSummary;
-        summaryExternal.style.display = 'inline-flex';
-      }
+  const safeUrl = /^https?:\/\//i.test(lessonUrl) ? lessonUrl : encodeURI(lessonUrl);
+  externalLink.href = safeUrl;
 
-      // التبديل المضمون بين التبويبات الثلاثة + دعم الهاش (#summary / #translation)
-      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
-      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+  let pdfDoc = null;
+  let currentPage = 1;
+  let scale = 1.25;
+  let rendering = false;
+  let pendingPage = null;
 
-      function activateTab(targetId, updateHash) {
-        const exists = panels.some(p => p.id === targetId);
-        const finalId = exists ? targetId : 'panel-original';
+  async function renderPage(num) {
+    if (!pdfDoc) return;
+    rendering = true;
+    const page = await pdfDoc.getPage(num);
+    const viewport = page.getViewport({ scale });
 
-        panels.forEach(panel => {
-          panel.classList.toggle('active', panel.id === finalId);
-        });
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
 
-        buttons.forEach(btn => {
-          const isMatch = btn.dataset.target === finalId;
-          btn.classList.toggle('active', isMatch);
-          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-        });
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    pageInfo.textContent = `صفحة ${num} / ${pdfDoc.numPages}`;
+    prevBtn.disabled = num <= 1;
+    nextBtn.disabled = num >= pdfDoc.numPages;
 
-        if (updateHash) {
-          const hashMap = {
-            'panel-original': '#original',
-            'panel-summary': '#summary',
-            'panel-translation': '#translation'
-          };
-          history.replaceState(null, '', hashMap[finalId] || '#original');
-        }
-      }
+    rendering = false;
+    if (pendingPage !== null) {
+      const next = pendingPage;
+      pendingPage = null;
+      renderPage(next);
+    }
+  }
 
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.target, true));
+  function queueRenderPage(num) {
+    if (rendering) {
+      pendingPage = num;
+    } else {
+      renderPage(num);
+    }
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage--;
+      queueRenderPage(currentPage);
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (pdfDoc && currentPage < pdfDoc.numPages) {
+      currentPage++;
+      queueRenderPage(currentPage);
+    }
+  });
+
+  zoomInBtn.addEventListener('click', () => {
+    scale = Math.min(2.4, +(scale + 0.2).toFixed(2));
+    queueRenderPage(currentPage);
+  });
+
+  zoomOutBtn.addEventListener('click', () => {
+    scale = Math.max(0.7, +(scale - 0.2).toFixed(2));
+    queueRenderPage(currentPage);
+  });
+
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    pdfjsLib.getDocument(safeUrl).promise
+      .then((doc) => {
+        pdfDoc = doc;
+        statusEl.textContent = '';
+        renderPage(currentPage);
+      })
+      .catch(() => {
+        statusEl.textContent = 'تعذر تحميل ملف PDF داخل القارئ (تحقق من المسار أو افتحه من زر "فتح PDF").';
       });
+  } else {
+    statusEl.textContent = 'لم يتم تحميل مكتبة القارئ؛ يمكنك فتح الملف مباشرة من زر "فتح PDF".';
+  }
 
-      const hashToPanel = {
-        '#summary': 'panel-summary',
-        '#translation': 'panel-translation',
-        '#original': 'panel-original'
-      };
-      activateTab(hashToPanel[window.location.hash] || 'panel-original', false);
-    })();
-  </script>
+  // التبديل بين التبويبات الثلاثة
+  const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+  function activateTab(targetId) {
+    panels.forEach(p => p.classList.toggle('active', p.id === targetId));
+    buttons.forEach(b => {
+      const active = b.dataset.target === targetId;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.target));
+  });
+})();
+</script>
+  
 </body>
 </html>
