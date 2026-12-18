@@ -188,6 +188,17 @@ footer {
 
 <style>
 
+    :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --border: #e2e8f0;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+
   body {
     margin: 0;
     font-family: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -195,6 +206,39 @@ footer {
     color: var(--text);
     line-height: 1.7;
   }
+
+  .panel,
+  .panel .content,
+  #summary,
+  #summary .content {
+    min-height: auto !important;
+    padding-top: 12px !important;
+    padding-bottom: 14px !important;
+    margin-top: 0 !important;
+  }
+
+  .panel .content > :first-child,
+  .video-summary-card > :first-child,
+  .pdf-summary-card > :first-child {
+    margin-top: 0 !important;
+  }
+
+  .video-summary-card,
+  .pdf-summary-card {
+    background: #f8fafc;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+    margin: 0 0 12px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  .panel .content:empty,
+  .panel br,
+  .panel hr {
+    display: none !important;
+  }
+
 
   /* الهيدر العلوي */
   header {
