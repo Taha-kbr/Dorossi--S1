@@ -1,543 +1,346 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Génétique des populations</title>
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-
-<style>
-
-/* GENERAL */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f6fc;
-    color: #17243a;
-}
-
-/* HEADER */
-
-header {
-    background: #142f4b;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
-
-header a {
-    color: #dce8f5;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-header h1 {
-    font-size: 26px;
-    margin: 20px 0 10px;
-}
-
-header p {
-    font-size: 15px;
-    margin: 0;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    max-width: 1000px;
-    width: 100%;
-    margin: 30px auto;
-    padding: 0 15px;
-}
-
-/* TABS */
-
-.tabs {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.tabs button {
-    background: white;
-    color: #245b91;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.tabs button.active {
-    background: #245b91;
-    color: white;
-}
-
-/* PANELS */
-
-.panel {
-    display: none;
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-}
-
-.panel.active {
-    display: block;
-}
-
-.panel h2 {
-    color: #245b91;
-    font-size: 23px;
-    margin: 0 0 20px;
-}
-
-/* PDF VIEWER */
-
-.pdf-container {
-    width: 100%;
-    height: 800px;
-    background: #eeeeee;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.pdf-container iframe {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: none;
-    background: white;
-}
-
-/* TEXT CONTENT */
-
-.content {
-    font-size: 17px;
-    line-height: 2;
-    white-space: pre-wrap;
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    color: #8995a5;
-    padding: 25px 10px;
-    font-size: 14px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 25px 10px;
+  <title>Genétique des populations | University Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-2: #2563eb;
+      --sky: #eff6ff;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ee;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
-    header h1 {
-        font-size: 21px;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(37, 99, 235, 0.14), transparent 60%),
+        linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+      line-height: 1.75;
     }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
 
     .container {
-        padding: 0 10px;
-        margin: 20px auto;
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
     }
 
-    .tabs {
-        gap: 7px;
+    /* الهيدر العلوي */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 28px 0 34px;
+      box-shadow: var(--shadow);
     }
 
-    .tabs button {
-        padding: 12px 13px;
-        font-size: 13px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .panel {
-        padding: 14px;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .panel h2 {
-        font-size: 20px;
+    .back-link:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .hero-header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 800;
     }
 
-    .pdf-container {
-        height: 700px;
+    .hero-header p {
+      margin: 0;
+      color: #dbeafe;
+      font-weight: 600;
     }
 
-    .content {
-        font-size: 15px;
-    }
-}
-
-</style>
-    <!-- خط عربي عصري -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<style>
-
-    :root {
-    --bg: #f4f7fb;
-    --surface: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #1d4ed8;
-    --primary-dark: #1e3a8a;
-    --border: #e2e8f0;
-    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-  }
-
-  body {
-    margin: 0;
-    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-  }
-
-  .panel,
-  .panel .content,
-  #summary,
-  #summary .content {
-    min-height: auto !important;
-    padding-top: 12px !important;
-    padding-bottom: 14px !important;
-    margin-top: 0 !important;
-  }
-
-  .panel .content > :first-child,
-  .video-summary-card > :first-child,
-  .pdf-summary-card > :first-child {
-    margin-top: 0 !important;
-  }
-
-  .video-summary-card,
-  .pdf-summary-card {
-    background: #f8fafc;
-    border: 1px solid var(--border) !important;
-    border-radius: 14px !important;
-    padding: 12px !important;
-    margin: 0 0 12px !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  }
-
-  .panel .content:empty,
-  .panel br,
-  .panel hr {
-    display: none !important;
-  }
-
-
-  /* الهيدر العلوي */
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-    color: #fff;
-    padding: 36px 20px 44px;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-  }
-
-  header a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #e2e8f0;
-    text-decoration: none;
-    font-size: 0.92rem;
-    background: rgba(255, 255, 255, 0.12);
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-    transition: background 0.2s ease;
-  }
-
-  header a:hover {
-    background: rgba(255, 255, 255, 0.22);
-  }
-
-  header h1 {
-    margin: 6px 0;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 800;
-    letter-spacing: -0.3px;
-  }
-
-  header p {
-    margin: 0;
-    color: #cbd5e1;
-    font-size: 0.95rem;
-  }
-
-  /* شريط التبويبات (الدرس الأصلي / الملخص / الترجمة العربية) */
-  .tabs, nav {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    background: #e9eff7;
-    padding: 6px;
-    border-radius: 14px;
-    width: fit-content;
-    margin: -22px auto 24px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-  }
-
-  .tabs button, .tab-btn {
-    font-family: inherit;
-    border: none;
-    background: transparent;
-    color: #334155;
-    padding: 10px 20px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .tabs button:hover, .tab-btn:hover {
-    color: var(--primary-dark);
-    background: rgba(255, 255, 255, 0.6);
-  }
-
-  .tabs button.active, .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
-  }
-
-  /* بطاقة المحتوى الرئيسية */
-  .panel {
-    max-width: 960px;
-    margin: 0 auto 32px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
-    box-shadow: var(--shadow);
-  }
-
-  .panel h2 {
-    margin: 0 0 18px;
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--primary-dark);
-    padding-bottom: 12px;
-    border-bottom: 2px solid #eff6ff;
-  }
-
-  /* بطاقة الفيديو وبطاقة الـ PDF */
-  .video-summary-card,
-  .pdf-summary-card {
-    background: #f8fafc;
-    border: 1px solid var(--border) !important;
-    border-radius: 14px !important;
-    padding: 16px !important;
-    margin-bottom: 18px !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  }
-
-  /* تحويل الروابط العادية داخل البطاقات إلى أزرار عصرية */
-  .video-summary-card a,
-  .pdf-summary-card a {
-    text-decoration: none;
-    background: #eff6ff;
-    color: var(--primary);
-    border: 1px solid #bfdbfe;
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-  }
-
-  .video-summary-card a:hover,
-  .pdf-summary-card a:hover {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  /* تحسين عرض الفيديو والملف على الهاتف */
-  @media (max-width: 640px) {
-    .panel {
-      margin: 0 12px 24px;
-      padding: 16px;
-      border-radius: 14px;
+    /* شريط التبويبات */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
-    .tabs button, .tab-btn {
+    .tab-btn {
+      flex: 1 1 160px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--blue);
+      background: var(--sky);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    /* لوحات المحتوى */
+    .tab-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 8px 14px;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--blue);
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
     }
-  }
-.tab-panel, [data-panel], .panel { display: none; }
-.tab-panel.active, [data-panel].active, .panel.active { display: block; }
 
-</style>
+    .pdf-frame {
+      width: 100%;
+      height: 76vh;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f1f5f9;
+    }
 
+    .notes-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .notes-box h3 { margin: 0 0 10px; color: var(--blue-2); }
+    .notes-box ul { margin: 8px 0 0; padding-right: 20px; }
+    .notes-box li { margin-bottom: 8px; }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="topbar">
+        <a class="back-link" href="subject.html?subject=genetics">← العودة إلى Genetics</a>
+        <span>Chapter 01 - Genetics</span>
+      </div>
+      <h1>Genétique des populations</h1>
+      <p>اختر طريقة العرض المناسبة: الدرس الأصلي، الملخص، أو الترجمة العربية.</p>
+    </div>
+  </header>
 
-<header>
-
-    <a href="subject.html?subject=genetics">
-        ← العودة إلى Genetics
-    </a>
-
-    <h1>Génétique des populations</h1>
-
-    <p>Chapter 01 - Genetics</p>
-
-</header>
-
-
-<!-- MAIN -->
-
-<main class="container">
-
-    <!-- TABS -->
-
-    <div class="tabs">
-
-        <button class="active" onclick="showTab('original', this)">
-            الدرس الأصلي
-        </button>
-
-        <button onclick="showTab('summary', this)">
-            الملخص
-        </button>
-
-        <button onclick="showTab('translation', this)">
-            الترجمة العربية
-        </button>
-
+  <main class="container">
+    <div class="tabs-bar" role="tablist" aria-label="خيارات الدرس">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-target="panel-original">
+        الدرس الأصلي
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-target="panel-summary">
+        الملخص
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-target="panel-translation">
+        الترجمة العربية
+      </button>
     </div>
 
-
-    <!-- ORIGINAL PDF -->
-
-    <section id="original" class="panel active">
-
-        <h2>Original Lesson</h2>
-
-        <div class="pdf-container">
-
-            <iframe
-                src="https://taha-kbr.github.io/Dorossi--S1/resources/Genetics/Chapter%2001/G%C3%A9n%C3%A9tique%20des%20populations.pdf"
-                title="Génétique des populations PDF"
-                loading="eager">
-            </iframe>
-
-        </div>
-
+    <!-- 1. الدرس الأصلي -->
+    <section id="panel-original" class="tab-panel active" role="tabpanel">
+      <div class="panel-top">
+        <h2 class="panel-title">الدرس الأصلي (Original Lesson)</h2>
+        <a id="original-external" class="btn-open" href="#" target="_blank" rel="noopener">فتح PDF في نافذة جديدة ↗</a>
+      </div>
+      <iframe id="original-frame" class="pdf-frame" src="" title="الدرس الأصلي"></iframe>
+      <p class="status-note" id="original-status"></p>
     </section>
 
-
-    <!-- SUMMARY -->
-
-    <section id="summary" class="panel">
-
-        <h2>ملخص الدرس</h2>
-<div class="content">
-<div class="content" style="display: flex; flex-direction: column; gap: 12px;">
-  <div class="video-summary-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin: 0;">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-      <strong>فيديو ملخص — Genetics (Chapter 1)</strong>
-      <a href="https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U" target="_blank" rel="noopener" style="white-space: nowrap;">مشاهدة على YouTube</a>
-    </div>
-
-    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #0f172a;">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/N9U1DuxrutI"
-        title="فيديو ملخص الجينيتيك - الشابيتر 1"
-        style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-  </div>
-
-<div class="pdf-summary-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin: 0;">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-    <strong>ملخص الدرس (Chapter 1)</strong>
-    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <a href="resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf" target="_blank" rel="noopener">فتح في تبويب جديد</a>
-      <a href="resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf" download>تحميل PDF</a>
-    </div>
-  </div>
-  <iframe
-    src="resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf"
-    title="ملخص الدرس PDF"
-    style="width: 100%; height: 480px; border: 0; border-radius: 10px; display: block;"
-    loading="lazy">
-
-    <!-- ARABIC TRANSLATION -->
-
-    <section id="translation" class="panel">
-
-        <h2>الترجمة العربية</h2>
-
-        <div class="content">
-ضع الترجمة العربية للدرس هنا.
-
-يمكنك تقسيم الترجمة إلى عناوين وفقرات
-مع الحفاظ على المصطلحات العلمية.
-        </div>
-
+    <!-- 2. الملخص -->
+    <section id="panel-summary" class="tab-panel" role="tabpanel">
+      <div class="panel-top">
+        <h2 class="panel-title">ملخص الفصل (Summary)</h2>
+        <a id="summary-external" class="btn-open" href="#" target="_blank" rel="noopener" style="display:none;">فتح ملف الملخص ↗</a>
+      </div>
+      <div id="summary-content" class="notes-box">
+        <h3>أهم الأفكار الأساسية</h3>
+        <ul>
+          <li><strong>تعريف وراثة العشائر:</strong> دراسة توزع التنوع الوراثي وتغيّر تردد الأليلات والأنماط الوراثية داخل جماعة عبر الأجيال.</li>
+          <li><strong>التنوع الوراثي:</strong> يعتمد على الطفرات، إعادة التركيب، والهجرة، ويُقاس بمؤشرات مثل نسبة تعدد الأشكال وتغاير الزيجوت.</li>
+          <li><strong>العوامل الموجهة للتطور:</strong> الانتخاب الطبيعي، الانحراف الوراثي، التدفق الجيني، والزاوج غير العشوائي.</li>
+        </ul>
+      </div>
+      <iframe id="summary-frame" class="pdf-frame" src="" title="الملخص" style="display:none; margin-top:16px;"></iframe>
     </section>
 
-</main>
+    <!-- 3. الترجمة العربية -->
+    <section id="panel-translation" class="tab-panel" role="tabpanel">
+      <div class="panel-top">
+        <h2 class="panel-title">الترجمة العربية للمفاهيم</h2>
+      </div>
+      <div id="translation-content" class="notes-box">
+        <h3>قاموس ومفاهيم الدرس</h3>
+        <ul>
+          <li><strong>Genétique des populations:</strong> وراثة العشائر / وراثة الجماعات.</li>
+          <li><strong>Diversité génétique:</strong> التنوع الوراثي — مجموع الخصائص الوراثية الممكنة داخل نوع معين.</li>
+          <li><strong>Fréquence allélique:</strong> تردد الأليل — نسبة وجود أليل محدد مقارنة ببقية الأليلات في الموضع نفسه.</li>
+          <li><strong>Dérive génétique:</strong> الانحراف الوراثي — تغيّر عشوائي في تردد الأليلات، ويكون أثره أكبر في الجماعات الصغيرة.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const lessonParam = (params.get('lesson') || params.get('pdf') || '').trim();
+      const summaryParam = (params.get('summary') || '').trim();
+      const titleParam = (params.get('title') || '').trim();
 
-<!-- FOOTER -->
+      if (titleParam) {
+        document.title = titleParam + ' | University Hub';
+        const h1 = document.querySelector('.hero-header h1');
+        if (h1) h1.textContent = titleParam;
+      }
 
-<footer>
+      // ربط ملف الدرس الأصلي (مع دعم رابط افتراضي آمن إذا لم يُمرر في الرابط)
+      const defaultPdf = 'https://taha-kbr.github.io/Dorossi--S1/';
+      const originalFrame = document.getElementById('original-frame');
+      const originalExternal = document.getElementById('original-external');
+      const originalStatus = document.getElementById('original-status');
 
-    University Learning Platform © 2026
+      if (lessonParam) {
+        const safeUrl = /^https?:\/\//i.test(lessonParam) ? lessonParam : encodeURI(lessonParam);
+        originalFrame.src = safeUrl;
+        originalExternal.href = safeUrl;
+        originalStatus.textContent = 'إذا لم يظهر ملف PDF داخل الإطار، اضغط "فتح PDF في نافذة جديدة".';
+      } else {
+        originalExternal.href = defaultPdf;
+        originalStatus.textContent = 'لم يتم تمرير رابط ملف الدرس في الرابط (?lesson=...)؛ يمكنك إضافة رابط PDF لكل درس عند الربط من subject.html.';
+      }
 
-</footer>
+      // دعم ملخص PDF خارجي إذا تم تمريره عبر ?summary=
+      if (summaryParam) {
+        const safeSummary = /^https?:\/\//i.test(summaryParam) ? summaryParam : encodeURI(summaryParam);
+        const summaryFrame = document.getElementById('summary-frame');
+        const summaryExternal = document.getElementById('summary-external');
+        summaryFrame.src = safeSummary;
+        summaryFrame.style.display = 'block';
+        summaryExternal.href = safeSummary;
+        summaryExternal.style.display = 'inline-flex';
+      }
 
+      // التبديل المضمون بين التبويبات الثلاثة + دعم الهاش (#summary / #translation)
+      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
 
-<!-- TAB SYSTEM -->
+      function activateTab(targetId, updateHash) {
+        const exists = panels.some(p => p.id === targetId);
+        const finalId = exists ? targetId : 'panel-original';
 
-<script>
+        panels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === finalId);
+        });
 
-function showTab(tabId, button) {
+        buttons.forEach(btn => {
+          const isMatch = btn.dataset.target === finalId;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
 
-    document.querySelectorAll('.panel').forEach(panel => {
-        panel.classList.remove('active');
-    });
+        if (updateHash) {
+          const hashMap = {
+            'panel-original': '#original',
+            'panel-summary': '#summary',
+            'panel-translation': '#translation'
+          };
+          history.replaceState(null, '', hashMap[finalId] || '#original');
+        }
+      }
 
-    document.querySelectorAll('.tabs button').forEach(btn => {
-        btn.classList.remove('active');
-    });
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.target, true));
+      });
 
-    document.getElementById(tabId).classList.add('active');
-
-    button.classList.add('active');
-
-}
-
-</script>
-
+      const hashToPanel = {
+        '#summary': 'panel-summary',
+        '#translation': 'panel-translation',
+        '#original': 'panel-original'
+      };
+      activateTab(hashToPanel[window.location.hash] || 'panel-original', false);
+    })();
+  </script>
 </body>
 </html>
