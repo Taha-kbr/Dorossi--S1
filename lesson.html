@@ -284,8 +284,6 @@ footer {
   University Learning Platform © 2026
 </footer>
 
-<script>
-
 <script type="module">
 import * as pdfjsLib from
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
@@ -340,8 +338,12 @@ async function loadPDF() {
     renderPage(pageNum);
   } catch (error) {
     console.error('PDF loading error:', error);
+
     document.querySelector('.pdf-viewer').innerHTML =
-      'تعذر تحميل ملف PDF. تحقق من رابط الملف.';
+        `<p style="color:red; padding:20px;">
+        فشل تحميل PDF: ${error.message}
+        </p>`;
+    }
   }
 }
 
