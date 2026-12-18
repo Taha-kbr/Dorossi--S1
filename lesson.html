@@ -239,21 +239,44 @@
 </section>
 
     <!-- 2. الملخص -->
-    <section id="panel-summary" class="tab-panel" role="tabpanel">
-      <div class="panel-top">
-        <h2 class="panel-title">ملخص الفصل (Summary)</h2>
-        <a id="summary-external" class="btn-open" href="#" target="_blank" rel="noopener" style="display:none;">فتح ملف الملخص ↗</a>
-      </div>
-      <div id="summary-content" class="notes-box">
-        <h3>أهم الأفكار الأساسية</h3>
-        <ul>
-          <li><strong>تعريف وراثة العشائر:</strong> دراسة توزع التنوع الوراثي وتغيّر تردد الأليلات والأنماط الوراثية داخل جماعة عبر الأجيال.</li>
-          <li><strong>التنوع الوراثي:</strong> يعتمد على الطفرات، إعادة التركيب، والهجرة، ويُقاس بمؤشرات مثل نسبة تعدد الأشكال وتغاير الزيجوت.</li>
-          <li><strong>العوامل الموجهة للتطور:</strong> الانتخاب الطبيعي، الانحراف الوراثي، التدفق الجيني، والزاوج غير العشوائي.</li>
-        </ul>
-      </div>
-      <iframe id="summary-frame" class="pdf-frame" src="" title="الملخص" style="display:none; margin-top:16px;"></iframe>
-    </section>
+    <!-- 2. الملخص -->
+<section id="panel-summary" class="tab-panel" role="tabpanel">
+  <div class="panel-top">
+    <h2 class="panel-title">ملخص الفصل (Summary)</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button id="summary-mode-pdf" class="btn-open" type="button">PDF الملخص</button>
+      <button id="summary-mode-video" class="btn-open" type="button">فيديو الشرح</button>
+      <a id="summary-external" class="btn-open" href="#" target="_blank" rel="noopener" style="display:none;">فتح PDF ↗</a>
+      <a id="summary-video-external" class="btn-open" href="#" target="_blank" rel="noopener" style="display:none;">فتح الفيديو ↗</a>
+    </div>
+  </div>
+
+  <div id="summary-content" class="notes-box" style="margin-bottom:18px;">
+    <h3>أهم الأفكار الأساسية</h3>
+    <ul>
+      <li><strong>تعريف وراثة العشائر:</strong> دراسة توزع التنوع الوراثي وتغيّر تردد الأليلات والأنماط الوراثية داخل جماعة عبر الأجيال.</li>
+      <li><strong>التنوع الوراثي:</strong> يعتمد على الطفرات، إعادة التركيب، والهجرة، ويُقاس بمؤشرات مثل نسبة تعدد الأشكال وتغاير الزيجوت.</li>
+      <li><strong>العوامل الموجهة للتطور:</strong> الانتخاب الطبيعي، الانحراف الوراثي، التدفق الجيني، والزاوج غير العشوائي.</li>
+    </ul>
+  </div>
+
+  <!-- عارض PDF الملخص -->
+  <div id="summary-pdf-wrap" style="overflow:auto; max-height:74vh; background:#e2e8f0; border-radius:14px; padding:16px; text-align:center;">
+    <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+      <button id="sum-pdf-prev" class="btn-open" type="button">السابق</button>
+      <span id="sum-pdf-info" style="font-weight:700; padding:6px 10px;">صفحة 1 / 1</span>
+      <button id="sum-pdf-next" class="btn-open" type="button">التالي</button>
+    </div>
+    <canvas id="summary-canvas" style="max-width:100%; height:auto; background:#fff; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.14);"></canvas>
+    <p class="status-note" id="summary-status"></p>
+  </div>
+
+  <!-- مشغل فيديو الملخص -->
+  <div id="summary-video-wrap" style="display:none; margin-top:14px;">
+    <div id="summary-video-box" style="position:relative; width:100%; aspect-ratio:16/9; background:#0f172a; border-radius:14px; overflow:hidden;"></div>
+    <p class="status-note" id="summary-video-status"></p>
+  </div>
+</section>
 
     <!-- 3. الترجمة العربية -->
     <section id="panel-translation" class="tab-panel" role="tabpanel">
@@ -279,6 +302,98 @@
   const DEFAULT_PDF = 'resources/Genetics/Chapter 01/Génétique des populations.pdf';
 
   const params = new URLSearchParams(window.location.search);
+ const DEFAULT_SUMMARY_PDF = 'resources/Genetics/Chapter 01/Summary.pdf'; // غيّره لمسار ملفك
+const DEFAULT_SUMMARY_VIDEO = ''; // ضع رابط YouTube أو ملف .mp4 هنا
+
+const summaryUrl = (params.get('summary') || DEFAULT_SUMMARY_PDF).trim();
+const videoUrl = (params.get('video') || DEFAULT_SUMMARY_VIDEO).trim();
+
+const sumExternal = document.getElementById('summary-external');
+const sumVideoExternal = document.getElementById('summary-video-external');
+const sumPdfWrap = document.getElementById('summary-pdf-wrap');
+const sumVideoWrap = document.getElementById('summary-video-wrap');
+const sumVideoBox = document.getElementById('summary-video-box');
+const sumStatus = document.getElementById('summary-status');
+const sumVideoStatus = document.getElementById('summary-video-status');
+const sumCanvas = document.getElementById('summary-canvas');
+const sumCtx = sumCanvas.getContext('2d');
+const sumInfo = document.getElementById('sum-pdf-info');
+const sumPrev = document.getElementById('sum-pdf-prev');
+const sumNext = document.getElementById('sum-pdf-next');
+
+function encodeRepoPath(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return path.split('/').map(p => encodeURIComponent(decodeURIComponent(p))).join('/');
+}
+
+function getYoutubeEmbedUrl(url) {
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+}
+
+// إعداد الفيديو
+if (videoUrl) {
+  sumVideoExternal.href = videoUrl;
+  sumVideoExternal.style.display = 'inline-flex';
+  const ytEmbed = getYoutubeEmbedUrl(videoUrl);
+
+  if (ytEmbed) {
+    sumVideoBox.innerHTML = `<iframe src="${ytEmbed}" title="فيديو الملخص" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else if (/\.mp4(\?|$)/i.test(videoUrl)) {
+    sumVideoBox.innerHTML = `<video src="${encodeRepoPath(videoUrl)}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;"></video>`;
+  } else {
+    sumVideoStatus.textContent = 'هذا الرابط يُفتح خارجياً من زر "فتح الفيديو".';
+  }
+} else {
+  sumVideoStatus.textContent = 'لم يتم تحديد رابط فيديو لهذا الفصل بعد.';
+}
+
+// التبديل بين PDF الملخص والفيديو
+document.getElementById('summary-mode-pdf').addEventListener('click', () => {
+  sumPdfWrap.style.display = 'block';
+  sumVideoWrap.style.display = 'none';
+});
+
+document.getElementById('summary-mode-video').addEventListener('click', () => {
+  sumPdfWrap.style.display = 'none';
+  sumVideoWrap.style.display = 'block';
+});
+
+// تحميل PDF الملخص عبر PDF.js
+if (summaryUrl && window.pdfjsLib) {
+  const safeSumUrl = encodeRepoPath(summaryUrl);
+  sumExternal.href = safeSumUrl;
+  sumExternal.style.display = 'inline-flex';
+
+  let sumDoc = null;
+  let sumPage = 1;
+
+  async function renderSummaryPage(num) {
+    if (!sumDoc) return;
+    const page = await sumDoc.getPage(num);
+    const viewport = page.getViewport({ scale: 1.2 });
+    sumCanvas.height = viewport.height;
+    sumCanvas.width = viewport.width;
+    await page.render({ canvasContext: sumCtx, viewport }).promise;
+    sumInfo.textContent = `صفحة ${num} / ${sumDoc.numPages}`;
+    sumPrev.disabled = num <= 1;
+    sumNext.disabled = num >= sumDoc.numPages;
+  }
+
+  sumPrev.addEventListener('click', () => {
+    if (sumPage > 1) { sumPage--; renderSummaryPage(sumPage); }
+  });
+  sumNext.addEventListener('click', () => {
+    if (sumDoc && sumPage < sumDoc.numPages) { sumPage++; renderSummaryPage(sumPage); }
+  });
+
+  pdfjsLib.getDocument(safeSumUrl).promise
+    .then(doc => { sumDoc = doc; sumStatus.textContent = ''; renderSummaryPage(sumPage); })
+    .catch(() => {
+      sumStatus.textContent = 'تعذر عرض PDF الملخص داخل القارئ؛ يمكنك فتحه من زر "فتح PDF".';
+    });
+}
+
   const lessonUrl = (params.get('lesson') || params.get('pdf') || DEFAULT_PDF).trim();
   const titleParam = (params.get('title') || '').trim();
 
