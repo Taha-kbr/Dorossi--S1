@@ -7,373 +7,596 @@
 <title>Genetics - Chapter 01</title>
 
 <style>
-    
-/* Responsive PDF Reader */
-.reader-container {
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
+* {
+    box-sizing: border-box;
 }
-
-.reader-container iframe,
-.panel iframe {
-    display: block;
-    width: 100%;
-    height: 750px;
-    border: none;
-    border-radius: 10px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .reader-container {
-        padding: 0;
-        width: 100%;
-    }
-
-    .reader-container iframe,
-    .panel iframe {
-        width: 100%;
-        height: 600px;
-    }
-
-    .panel {
-        padding: 12px;
-    }
-}
-
-* { box-sizing: border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fa;
-  color: #17243a;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #17243a;
 }
 
+/* HEADER */
+
 header {
-  background: #142b46;
-  color: white;
-  padding: 25px 7%;
+    background: #142f4b;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
 }
 
 header a {
-  color: #c9d9eb;
-  text-decoration: none;
+    color: #dce8f5;
+    text-decoration: none;
+    font-size: 14px;
 }
 
 header h1 {
-  margin-bottom: 5px;
+    font-size: 27px;
+    margin: 20px 0 10px;
 }
+
+header p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* MAIN */
 
 .container {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 18px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 15px;
 }
 
+/* TABS */
+
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .tabs button {
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  background: white;
-  color: #244768;
-  cursor: pointer;
-  font-weight: bold;
+    background: white;
+    color: #173c5d;
+    border: none;
+    padding: 15px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .tabs button.active {
-  background: #245b91;
-  color: white;
+    background: #245b91;
+    color: white;
 }
 
+/* PANELS */
+
 .panel {
-  display: none;
-  background: white;
-  padding: 24px;
-  border-radius: 13px;
-  box-shadow: 0 4px 18px #17243a0c;
-  line-height: 1.9;
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
 }
 
 .panel.active {
-  display: block;
+    display: block;
 }
 
-.viewer {
-  width: 100%;
-  height: 750px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-
-h2 {
-  color: #245b91;
+.panel h2 {
+    color: #245b91;
+    margin-bottom: 25px;
+    font-size: 25px;
 }
 
 .content {
-  white-space: pre-line;
-  font-size: 16px;
+    line-height: 2;
+    font-size: 17px;
+    white-space: pre-wrap;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8290a0;
-}
+/* PDF VIEWER */
 
-@media(max-width:600px) {
-  .viewer { height: 550px; }
-  .panel { padding: 15px; }
-}
-  .reader-container {
-  background: white;
-  padding: 15px;
-  border-radius: 12px;
-}
-
-.reader-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.reader-toolbar a {
-  background: #245b91;
-  color: white;
-  padding: 10px 15px;
-  border-radius: 7px;
-  text-decoration: none;
-}
-
-.viewer {
-  width: 100%;
-  height: 800px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-    .pdf-viewer {
-  width: 100%;
-  background: #f1f1f1;
-  padding: 12px;
-  border-radius: 8px;
-  overflow: auto;
-  text-align: center;
+.pdf-viewer {
+    width: 100%;
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 10px;
+    overflow: auto;
+    text-align: center;
+    min-height: 350px;
 }
 
 .pdf-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .pdf-controls button {
-  background: #245b91;
-  color: white;
-  border: none;
-  padding: 9px 14px;
-  border-radius: 6px;
-  cursor: pointer;
+    background: #245b91;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.pdf-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#pageInfo {
+    font-size: 17px;
+    color: #17243a;
+    padding: 8px;
+}
+
+#canvas-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: auto;
 }
 
 #pdfCanvas {
-  max-width: 100%;
-  height: auto;
-  background: white;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#pdfStatus {
+    padding: 20px;
+    color: #245b91;
+    font-size: 15px;
+}
+
+#pdfStatus.error {
+    color: #c62828;
+    direction: ltr;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #8995a5;
+    padding: 30px 10px;
+    font-size: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 10px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin: 20px auto;
+    }
+
+    .tabs {
+        gap: 7px;
+    }
+
+    .tabs button {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .panel h2 {
+        font-size: 21px;
+    }
+
+    .pdf-viewer {
+        padding: 10px;
+    }
+
+    .pdf-controls {
+        gap: 7px;
+    }
+
+    .pdf-controls button {
+        padding: 10px 13px;
+        font-size: 14px;
+    }
+
+    #pageInfo {
+        font-size: 14px;
+    }
+
+    .content {
+        font-size: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a href="subject.html?subject=genetics">
-    ← العودة إلى Genetics
-  </a>
+<!-- HEADER -->
 
-  <h1>Génétique des populations</h1>
-  <p>Chapter 01 - Genetics</p>
+<header>
+
+    <a href="subject.html?subject=genetics">
+        ← العودة إلى Genetics
+    </a>
+
+    <h1>Génétique des populations</h1>
+
+    <p>Chapter 01 - Genetics</p>
+
 </header>
 
 <main class="container">
 
-  <div class="tabs">
-    <button class="active" onclick="showTab('original',this)">
-      الدرس الأصلي
-    </button>
+    <!-- TABS -->
 
-    <button onclick="showTab('summary',this)">
-      الملخص
-    </button>
+    <div class="tabs">
 
-    <button onclick="showTab('translation',this)">
-      الترجمة العربية
-    </button>
-  </div>
+        <button class="active" data-tab="original">
+            الدرس الأصلي
+        </button>
 
+        <button data-tab="summary">
+            الملخص
+        </button>
 
-<!-- ORIGINAL LESSON -->
-<section id="original" class="panel active">
+        <button data-tab="translation">
+            الترجمة العربية
+        </button>
 
-    <h2>Original Lesson</h2>
+    </div>
 
-    
-<div class="pdf-viewer">
-  <div class="pdf-controls">
-    <button id="prevPage">السابق</button>
-    <span>
-      الصفحة <span id="pageNum">1</span>
-      من <span id="pageCount">0</span>
-    </span>
-    <button id="nextPage">التالي</button>
-    <button id="zoomOut">−</button>
-    <button id="zoomIn">+</button>
-  </div>
+    <!-- ORIGINAL LESSON -->
 
-  <canvas id="pdfCanvas"></canvas>
-</div>
+    <section id="original" class="panel active">
 
+        <h2>Original Lesson</h2>
 
-</section>
+        <div class="pdf-viewer">
 
+            <div class="pdf-controls">
 
-  <!-- SUMMARY -->
-  <section id="summary" class="panel">
+                <button id="prevPage" disabled>
+                    السابق
+                </button>
 
-    <h2>ملخص الدرس</h2>
+                <span id="pageInfo">
+                    الصفحة 0 من 0
+                </span>
 
-    <div class="content">
+                <button id="nextPage" disabled>
+                    التالي
+                </button>
+
+                <button id="zoomOut" disabled>
+                    −
+                </button>
+
+                <button id="zoomIn" disabled>
+                    +
+                </button>
+
+            </div>
+
+            <div id="pdfStatus">
+                جاري تحميل الدرس...
+            </div>
+
+            <div id="canvas-container">
+                <canvas id="pdfCanvas"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section id="summary" class="panel">
+
+        <h2>ملخص الدرس</h2>
+
+        <div class="content">
 اكتب هنا ملخص الدرس.
 
 أضف أهم التعريفات والمفاهيم العلمية.
 
 أضف النقاط الأساسية والقوانين والأمثلة.
-    </div>
+        </div>
 
-  </section>
+    </section>
 
-  <!-- ARABIC TRANSLATION -->
-  <section id="translation" class="panel">
+    <!-- ARABIC TRANSLATION -->
 
-    <h2>الترجمة العربية</h2>
+    <section id="translation" class="panel">
 
-    <div class="content">
+        <h2>الترجمة العربية</h2>
+
+        <div class="content">
 ضع هنا ترجمة الدرس إلى اللغة العربية.
 
-حافظ على المصطلحات العلمية بالفرنسية أو الإنجليزية
-بجانب ترجمتها العربية.
-    </div>
+حافظ على المصطلحات العلمية بالفرنسية أو الإنجليزية بجانب ترجمتها العربية.
+        </div>
 
-  </section>
+    </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  University Learning Platform © 2026
+    University Learning Platform © 2026
 </footer>
 
+
+<!-- PDF.JS -->
+
 <script type="module">
+
 import * as pdfjsLib from
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+
+
+/* PDF FILE URL */
+
+const PDF_URL =
+'https://taha-kbr.github.io/Dorossi--S1/resources/Genetics/Chapter%2001/G%C3%A9n%C3%A9tique%20des%20populations.pdf';
+
+
+/* PDF WORKER */
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
 
-// ضع رابط ملف PDF الحقيقي هنا
-const PDF_URL = 'https://taha-kbr.github.io/Dorossi--S1/resources/Genetics/Chapter%2001/G%C3%A9n%C3%A9tique%20des%20populations.pdf';
+
+/* VARIABLES */
 
 const canvas = document.getElementById('pdfCanvas');
 const ctx = canvas.getContext('2d');
+
+const status = document.getElementById('pdfStatus');
 
 let pdfDoc = null;
 let pageNum = 1;
 let scale = 1.2;
 let rendering = false;
+let renderTask = null;
+
+
+/* UPDATE PAGE INFORMATION */
+
+function updatePageInfo() {
+
+    document.getElementById('pageInfo').textContent =
+        `الصفحة ${pageNum} من ${pdfDoc ? pdfDoc.numPages : 0}`;
+
+    document.getElementById('prevPage').disabled =
+        !pdfDoc || pageNum <= 1;
+
+    document.getElementById('nextPage').disabled =
+        !pdfDoc || pageNum >= pdfDoc.numPages;
+
+    document.getElementById('zoomIn').disabled = !pdfDoc;
+    document.getElementById('zoomOut').disabled = !pdfDoc;
+}
+
+
+/* RENDER PDF PAGE */
 
 async function renderPage(num) {
-  if (!pdfDoc || rendering) return;
 
-  rendering = true;
+    if (!pdfDoc || rendering) return;
 
-  const page = await pdfDoc.getPage(num);
-  const viewport = page.getViewport({ scale });
+    rendering = true;
 
-  const pixelRatio = window.devicePixelRatio || 1;
+    try {
 
-  canvas.width = viewport.width * pixelRatio;
-  canvas.height = viewport.height * pixelRatio;
+        const page = await pdfDoc.getPage(num);
 
-  canvas.style.width = viewport.width + 'px';
-  canvas.style.height = viewport.height + 'px';
+        const pixelRatio = window.devicePixelRatio || 1;
 
-  await page.render({
-    canvasContext: ctx,
-    viewport: page.getViewport({ scale: scale * pixelRatio })
-  }).promise;
+        const viewport = page.getViewport({
+            scale: scale
+        });
 
-  document.getElementById('pageNum').textContent = num;
-  rendering = false;
+        const renderViewport = page.getViewport({
+            scale: scale * pixelRatio
+        });
+
+        canvas.width = Math.floor(renderViewport.width);
+        canvas.height = Math.floor(renderViewport.height);
+
+        canvas.style.width = viewport.width + 'px';
+        canvas.style.height = viewport.height + 'px';
+
+        renderTask = page.render({
+            canvasContext: ctx,
+            viewport: renderViewport
+        });
+
+        await renderTask.promise;
+
+        pageNum = num;
+
+        updatePageInfo();
+
+        status.style.display = 'none';
+
+    } catch (error) {
+
+        console.error('PDF rendering error:', error);
+
+        status.style.display = 'block';
+        status.className = 'error';
+        status.textContent =
+            'حدث خطأ أثناء عرض الصفحة: ' + error.message;
+
+    } finally {
+
+        rendering = false;
+        renderTask = null;
+
+    }
 }
+
+
+/* LOAD PDF */
 
 async function loadPDF() {
-  try {
-    const loadingTask = pdfjsLib.getDocument(PDF_URL);
-    pdfDoc = await loadingTask.promise;
 
-    document.getElementById('pageCount').textContent =
-      pdfDoc.numPages;
+    try {
 
-    renderPage(pageNum);
-  } catch (error) {
-    console.error('PDF loading error:', error);
+        status.style.display = 'block';
+        status.className = '';
+        status.textContent = 'جاري تحميل ملف PDF...';
 
-    document.querySelector('.pdf-viewer').innerHTML =
-        `<p style="color:red; padding:20px;">
-        فشل تحميل PDF: ${error.message}
-        </p>`;
+        const loadingTask = pdfjsLib.getDocument({
+            url: PDF_URL
+        });
+
+        pdfDoc = await loadingTask.promise;
+
+        pageNum = 1;
+
+        updatePageInfo();
+
+        await renderPage(1);
+
+    } catch (error) {
+
+        console.error('PDF loading error:', error);
+
+        pdfDoc = null;
+
+        status.style.display = 'block';
+        status.className = 'error';
+
+        status.textContent =
+            'تعذر تحميل ملف PDF: ' + error.message;
+
+        updatePageInfo();
+
     }
-  }
+
 }
 
-document.getElementById('nextPage').onclick = () => {
-  if (pdfDoc && pageNum < pdfDoc.numPages) {
-    pageNum++;
-    renderPage(pageNum);
-  }
+
+/* NEXT PAGE */
+
+document.getElementById('nextPage').onclick = async () => {
+
+    if (pdfDoc && pageNum < pdfDoc.numPages && !rendering) {
+
+        await renderPage(pageNum + 1);
+
+    }
+
 };
 
-document.getElementById('prevPage').onclick = () => {
-  if (pdfDoc && pageNum > 1) {
-    pageNum--;
-    renderPage(pageNum);
-  }
+
+/* PREVIOUS PAGE */
+
+document.getElementById('prevPage').onclick = async () => {
+
+    if (pdfDoc && pageNum > 1 && !rendering) {
+
+        await renderPage(pageNum - 1);
+
+    }
+
 };
 
-document.getElementById('zoomIn').onclick = () => {
-  scale += 0.2;
-  renderPage(pageNum);
+
+/* ZOOM IN */
+
+document.getElementById('zoomIn').onclick = async () => {
+
+    if (pdfDoc && !rendering) {
+
+        scale = Math.min(scale + 0.2, 3);
+
+        await renderPage(pageNum);
+
+    }
+
 };
 
-document.getElementById('zoomOut').onclick = () => {
-  if (scale > 0.6) {
-    scale -= 0.2;
-    renderPage(pageNum);
-  }
+
+/* ZOOM OUT */
+
+document.getElementById('zoomOut').onclick = async () => {
+
+    if (pdfDoc && !rendering) {
+
+        scale = Math.max(scale - 0.2, 0.6);
+
+        await renderPage(pageNum);
+
+    }
+
 };
+
+
+/* TAB SYSTEM */
+
+document.querySelectorAll('.tabs button').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('.tabs button')
+            .forEach(btn => btn.classList.remove('active'));
+
+        document.querySelectorAll('.panel')
+            .forEach(panel => panel.classList.remove('active'));
+
+        button.classList.add('active');
+
+        document.getElementById(
+            button.dataset.tab
+        ).classList.add('active');
+
+    });
+
+});
+
+
+/* START PDF */
 
 loadPDF();
-      </script>
+
+</script>
+
 </body>
 </html>
