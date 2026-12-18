@@ -415,6 +415,7 @@ function updatePageInfo() {
 
 /* RENDER PDF PAGE */
 
+
 async function renderPage(num) {
 
     if (!pdfDoc || rendering) return;
@@ -425,48 +426,49 @@ async function renderPage(num) {
 
         const page = await pdfDoc.getPage(num);
 
-        const pixelRatio = window.devicePixelRatio || 1;
+        const baseViewport = page.getViewport({ scale: 1 });
 
-        const viewport = page.getViewport({
-            scale: scale
-        });
+        const container = document.getElementById('canvas-container');
 
-        const renderViewport = page.getViewport({
-            scale: scale * pixelRatio
-        });
+        const availableWidth = container.clientWidth;
 
-        canvas.width = Math.floor(renderViewport.width);
-        canvas.height = Math.floor(renderViewport.height);
+        const fitScale = availableWidth / baseViewport.width;
+
+        scale = Math.min(fitScale, 1.5);
+
+        const viewport = page.getViewport({ scale });
+
+        const pixelRatio = Math.max(window.devicePixelRatio || 1, 1);
+
+        canvas.width = Math.floor(viewport.width * pixelRatio);
+        canvas.height = Math.floor(viewport.height * pixelRatio);
 
         canvas.style.width = viewport.width + 'px';
         canvas.style.height = viewport.height + 'px';
 
-        renderTask = page.render({
+        await page.render({
             canvasContext: ctx,
-            viewport: renderViewport
-        });
-
-        await renderTask.promise;
+            viewport: page.getViewport({
+                scale: scale * pixelRatio
+            })
+        }).promise;
 
         pageNum = num;
-
         updatePageInfo();
 
         status.style.display = 'none';
 
     } catch (error) {
 
-        console.error('PDF rendering error:', error);
+        console.error(error);
 
         status.style.display = 'block';
         status.className = 'error';
-        status.textContent =
-            'حدث خطأ أثناء عرض الصفحة: ' + error.message;
+        status.textContent = error.message;
 
     } finally {
 
         rendering = false;
-        renderTask = null;
 
     }
 }
