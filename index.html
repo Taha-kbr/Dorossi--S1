@@ -151,6 +151,95 @@
       .hero, section.hero { padding: 26px 20px; border-radius: 18px; }
       .nav { min-height: 66px; }
     }
+      /* تلوين خيارات ومواد الصفحة الرئيسية بأسلوب عصري */
+.card, .subject-card, .resource-card, article {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px !important;
+  border-radius: 20px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* شريط علوي ملون يتغير تلقائياً لكل بطاقة */
+.card::before, .subject-card::before, .resource-card::before, article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+/* البطاقة الأولى (أزرق) */
+.card:nth-child(3n+1)::before, .subject-card:nth-child(3n+1)::before, article:nth-child(3n+1)::before {
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+}
+.card:nth-child(3n+1):hover, .subject-card:nth-child(3n+1):hover, article:nth-child(3n+1):hover {
+  border-color: #93c5fd !important;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* البطاقة الثانية (أخضر زمردي) */
+.card:nth-child(3n+2)::before, .subject-card:nth-child(3n+2)::before, article:nth-child(3n+2)::before {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+.card:nth-child(3n+2):hover, .subject-card:nth-child(3n+2):hover, article:nth-child(3n+2):hover {
+  border-color: #6ee7b7 !important;
+  box-shadow: 0 16px 34px rgba(5, 150, 105, 0.14) !important;
+}
+
+/* البطاقة الثالثة (بنفسجي/نيلي) */
+.card:nth-child(3n+3)::before, .subject-card:nth-child(3n+3)::before, article:nth-child(3n+3)::before {
+  background: linear-gradient(90deg, #7c3aed, #a78bfa);
+}
+.card:nth-child(3n+3):hover, .subject-card:nth-child(3n+3):hover, article:nth-child(3n+3):hover {
+  border-color: #c4b5fd !important;
+  box-shadow: 0 16px 34px rgba(124, 58, 237, 0.14) !important;
+}
+
+/* حركة رفع خفيفة عند تمرير الماوس */
+.card:hover, .subject-card:hover, .resource-card:hover, article:hover {
+  transform: translateY(-5px);
+}
+
+/* تجميل الأزرار (دخول إلى المادة) */
+.btn, .cta, a[href*="subject"], a[href*="lesson"] {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover, .cta:hover, a[href*="subject"]:hover, a[href*="lesson"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.30);
+  filter: brightness(1.06);
+}
+
+/* تحسين شريط البحث */
+input[type="search"], input[type="text"] {
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  padding: 10px 16px !important;
+  background: #f8fafc !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input[type="search"]:focus, input[type="text"]:focus {
+  outline: none;
+  border-color: #2563eb !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
   </style>
 
 </head>
