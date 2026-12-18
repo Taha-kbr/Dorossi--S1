@@ -220,13 +220,23 @@
 
     <!-- 1. الدرس الأصلي -->
     <section id="panel-original" class="tab-panel active" role="tabpanel">
-      <div class="panel-top">
-        <h2 class="panel-title">الدرس الأصلي (Original Lesson)</h2>
-        <a id="original-external" class="btn-open" href="#" target="_blank" rel="noopener">فتح PDF في نافذة جديدة ↗</a>
-      </div>
-      <iframe id="original-frame" class="pdf-frame" src="" title="الدرس الأصلي"></iframe>
-      <p class="status-note" id="original-status"></p>
-    </section>
+  <div class="panel-top">
+    <h2 class="panel-title">الدرس الأصلي (PDF Reader)</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button id="pdf-prev" class="btn-open" type="button">السابق</button>
+      <span id="pdf-page-info" style="font-weight:700; padding:0 6px;">صفحة 1 / 1</span>
+      <button id="pdf-next" class="btn-open" type="button">التالي</button>
+      <button id="pdf-zoom-out" class="btn-open" type="button">-</button>
+      <button id="pdf-zoom-in" class="btn-open" type="button">+</button>
+      <a id="original-external" class="btn-open" href="#" target="_blank" rel="noopener">فتح PDF ↗</a>
+    </div>
+  </div>
+
+  <div id="pdf-reader-wrap" style="overflow:auto; max-height:78vh; background:#e2e8f0; border-radius:14px; padding:16px; text-align:center;">
+    <canvas id="pdf-canvas" style="max-width:100%; height:auto; background:#fff; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.14);"></canvas>
+  </div>
+  <p class="status-note" id="original-status"></p>
+</section>
 
     <!-- 2. الملخص -->
     <section id="panel-summary" class="tab-panel" role="tabpanel">
