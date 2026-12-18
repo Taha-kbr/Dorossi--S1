@@ -328,6 +328,38 @@ header nav a:first-child,
   color: #1d4ed8 !important;
   background: #eff6ff !important;
 }
+      /* تثبيت الاتجاه ومنع تكدس العناصر داخل البطاقات */
+html, body {
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+}
+
+/* حاوية البطاقات (سواء كانت grid أو flex) */
+.cards,
+.grid,
+.features-grid,
+.resources-grid,
+.subjects-grid,
+main .row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+  gap: 20px !important;
+  width: 100%;
+}
+
+/* إعادة ضبط البطاقة نفسها لتكون أفقية ومرتبة لا عمودية مضغوطة */
+.card,
+.subject-card,
+.resource-card,
+article {
+  writing-mode: horizontal-tb !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-width: 0;
+}
+
   </style>
 
 </head>
