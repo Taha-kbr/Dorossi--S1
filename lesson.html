@@ -182,6 +182,182 @@ footer {
 }
 
 </style>
+    <!-- خط عربي عصري -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --border: #e2e8f0;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* الهيدر العلوي */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 36px 20px 44px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  }
+
+  header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.92rem;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    transition: background 0.2s ease;
+  }
+
+  header a:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  header h1 {
+    margin: 6px 0;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+
+  /* شريط التبويبات (الدرس الأصلي / الملخص / الترجمة العربية) */
+  .tabs, nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #e9eff7;
+    padding: 6px;
+    border-radius: 14px;
+    width: fit-content;
+    margin: -22px auto 24px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .tabs button, .tab-btn {
+    font-family: inherit;
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tabs button:hover, .tab-btn:hover {
+    color: var(--primary-dark);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .tabs button.active, .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  }
+
+  /* بطاقة المحتوى الرئيسية */
+  .panel {
+    max-width: 960px;
+    margin: 0 auto 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel h2 {
+    margin: 0 0 18px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    padding-bottom: 12px;
+    border-bottom: 2px solid #eff6ff;
+  }
+
+  /* بطاقة الفيديو وبطاقة الـ PDF */
+  .video-summary-card,
+  .pdf-summary-card {
+    background: #f8fafc;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+    margin-bottom: 18px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  /* تحويل الروابط العادية داخل البطاقات إلى أزرار عصرية */
+  .video-summary-card a,
+  .pdf-summary-card a {
+    text-decoration: none;
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .video-summary-card a:hover,
+  .pdf-summary-card a:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* تحسين عرض الفيديو والملف على الهاتف */
+  @media (max-width: 640px) {
+    .panel {
+      margin: 0 12px 24px;
+      padding: 16px;
+      border-radius: 14px;
+    }
+
+    .tabs button, .tab-btn {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+  }
+</style>
+
 </head>
 
 <body>
