@@ -205,7 +205,7 @@
   </header>
 
   <section class="banner">
-    <span class="chip">Chapter 01 • Genetics</span>
+    <span class="chip" id="lessonChip">Chapter 01 • Genetics</span>
     <h1 id="lessonTitle" dir="auto">Génétique des populations</h1>
     <p>الدرس الأصلي، الملخص (PDF + فيديو)، والترجمة العربية للمصطلحات.</p>
   </section>
@@ -244,13 +244,9 @@
         </div>
       </div>
 
-      <div class="notes">
+      <div class="notes" id="keyPointsBox" hidden>
         <h3>أهم النقاط</h3>
-        <ul>
-          <li><strong>وراثة العشائر:</strong> تتبع تغير تردد الأليلات والأنماط الوراثية عبر الأجيال.</li>
-          <li><strong>مؤشرات التنوع:</strong> تعدد الأشكال الوراثية ونسبة تغاير الزيجوت.</li>
-          <li><strong>القوى التطورية:</strong> الانتخاب الطبيعي، الانحراف الوراثي، الهجرة، والطفرات.</li>
-        </ul>
+        <ul id="keyPoints"></ul>
       </div>
 
       <div class="sub-switcher">
@@ -281,15 +277,11 @@
       <div class="panel-head">
         <h2 class="panel-title">الترجمة العربية للمصطلحات</h2>
       </div>
-      <div class="notes">
+      <div class="notes" id="glossaryBox" hidden>
         <h3>قاموس الفصل</h3>
-        <ul>
-          <li><strong dir="ltr">Génétique des populations:</strong> وراثة العشائر / الجماعات.</li>
-          <li><strong dir="ltr">Fréquence allélique:</strong> تردد الأليل.</li>
-          <li><strong dir="ltr">Dérive génétique:</strong> الانحراف الوراثي.</li>
-          <li><strong dir="ltr">Flux génique:</strong> التدفق الجيني (الهجرة).</li>
-        </ul>
+        <ul id="glossary"></ul>
       </div>
+      <p id="glossaryEmpty" class="status">لا توجد مصطلحات مضافة لهذا الشابيتر بعد.</p>
     </section>
   </main>
 
@@ -298,24 +290,82 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
   (function () {
+    // بيانات الشابيترات: أضف شابيتراً جديداً بنسخ أحد الكتل وتغيير رقمه
     // أسماء المجلدات والملفات حساسة لحالة الأحرف على GitHub Pages
-    const CONFIG = {
-      title: 'Génétique des populations',
-      originalPdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
-      summaryPdf: 'resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf',
-      summaryVideo: 'https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U'
+    const CHAPTERS = {
+      '1': {
+        title: 'Génétique des populations',
+        pdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
+        summaryPdf: 'resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf',
+        video: 'https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U',
+        points: [
+          ['وراثة العشائر', 'تتبع تغير تردد الأليلات والأنماط الوراثية عبر الأجيال.'],
+          ['مؤشرات التنوع', 'تعدد الأشكال الوراثية ونسبة تغاير الزيجوت.'],
+          ['القوى التطورية', 'الانتخاب الطبيعي، الانحراف الوراثي، الهجرة، والطفرات.']
+        ],
+        glossary: [
+          ['Génétique des populations', 'وراثة العشائر / الجماعات.'],
+          ['Fréquence allélique', 'تردد الأليل.'],
+          ['Dérive génétique', 'الانحراف الوراثي.'],
+          ['Flux génique', 'التدفق الجيني (الهجرة).']
+        ]
+      },
+      '2': {
+        title: 'Génétique des populations (suite)',
+        pdf: 'resources/Genetics/Chapter02/suite des derniers chapitres de genetique des populations.pdf',
+        summaryPdf: '',   // مسار PDF الملخص إن وُجد
+        video: '',        // رابط فيديو الشرح إن وُجد
+        points: [],       // مثال: ['العنوان', 'الشرح']
+        glossary: []      // مثال: ['Mot français', 'الترجمة']
+      },
+      'exercises': {
+        label: 'تمارين • Genetics',
+        originalLabel: 'التمارين',
+        title: 'Exos - Génétique des populations',
+        pdf: 'resources/Genetics/Exercices/exos genetique  des populations.pdf',
+        summaryPdf: '',   // مسار PDF التصحيح أو الملخص إن وُجد
+        video: '',        // رابط فيديو شرح التمارين إن وُجد
+        points: [],       // مثال: ['التمرين 1', 'فكرة الحل']
+        glossary: []      // مثال: ['Mot français', 'الترجمة']
+      }
     };
 
     const $ = id => document.getElementById(id);
     const params = new URLSearchParams(window.location.search);
-    const title = (params.get('title') || CONFIG.title).trim();
-    const originalUrl = (params.get('lesson') || params.get('pdf') || CONFIG.originalPdf).trim();
-    const summaryUrl = (params.get('summary') || CONFIG.summaryPdf).trim();
-    const videoUrl = (params.get('video') || CONFIG.summaryVideo).trim();
+    const chapterId = (params.get('chapter') || '1').trim();
+    const chapter = Object.prototype.hasOwnProperty.call(CHAPTERS, chapterId) ? CHAPTERS[chapterId] : CHAPTERS['1'];
+    const shownId = Object.prototype.hasOwnProperty.call(CHAPTERS, chapterId) ? chapterId : '1';
+
+    const title = chapter.title;
+    const originalUrl = chapter.pdf.trim();
+    const summaryUrl = chapter.summaryPdf.trim();
+    const videoUrl = chapter.video.trim();
 
     document.title = title + ' | University Hub';
     $('lessonTitle').textContent = title;
+    $('lessonChip').textContent = chapter.label || ('Chapter ' + shownId.padStart(2, '0') + ' • Genetics');
+    if (chapter.originalLabel) {
+      $('tab-original').textContent = chapter.originalLabel;
+      document.querySelector('#panel-original .panel-title').textContent = chapter.originalLabel;
+    }
     $('year').textContent = new Date().getFullYear();
+
+    function fillList(listId, boxId, rows) {
+      const list = $(listId);
+      rows.forEach(([term, text]) => {
+        const li = document.createElement('li');
+        const b = document.createElement('strong');
+        b.textContent = term + ': ';
+        b.dir = 'auto';
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(text));
+        list.appendChild(li);
+      });
+      $(boxId).hidden = rows.length === 0;
+    }
+    fillList('keyPoints', 'keyPointsBox', chapter.points);
+    fillList('glossary', 'glossaryBox', chapter.glossary);
+    $('glossaryEmpty').hidden = chapter.glossary.length > 0;
 
     function encodePath(path) {
       if (!path || /^https?:\/\//i.test(path)) return path;
