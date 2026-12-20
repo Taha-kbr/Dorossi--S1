@@ -1,302 +1,348 @@
-
 <!DOCTYPE html>
-<html lang="en">
- 
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Subject Resources</title>
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المادة | University Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
+      --sky: #eff6ff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --radius: 20px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.09);
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    * { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #17243a;
-}
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: clip;
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(15, 23, 42, 0.09), transparent 55%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      background-attachment: fixed;
+    }
 
-header {
-  background: #142b46;
-  color: white;
-  padding: 28px 7%;
-}
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
-header a {
-  color: #c8d8ec;
-  text-decoration: none;
-}
+    .container { width: min(950px, calc(100% - 32px)); margin: 0 auto; }
 
-header h1 {
-  font-size: 32px;
-  margin-bottom: 8px;
-}
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+    .back-link {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: var(--sky);
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+    .back-link:hover { background: #dbeafe; }
 
-.container {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 0 18px;
-}
+    /* ---------- Subject banner ---------- */
+    .banner {
+      margin: 24px auto;
+      width: min(950px, calc(100% - 32px));
+      padding: 36px 32px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .banner h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.4; font-weight: 800; }
+    .banner p { margin-top: 8px; color: #dbeafe; }
 
-.section {
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 15px #17243a0b;
-}
+    /* ---------- Sections ---------- */
+    main { padding-bottom: 20px; }
 
-.section h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
+    .section {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 22px 20px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    }
+    .section:nth-child(3n+2)::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .section:nth-child(3n+3)::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
 
-.resource {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border: 1px solid #e7ebf1;
-  border-radius: 10px;
-  padding: 15px;
-  margin-top: 12px;
-}
+    .section h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .empty { color: var(--muted); padding: 8px 0; }
 
-.resource p {
-  margin: 5px 0 0;
-  color: #7b8797;
-  font-size: 13px;
-}
+    .resource {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .resource-info { min-width: 0; }
+    .resource strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
+    .resource p { font-size: 0.85rem; color: var(--muted); }
 
-.resource a {
-  background: #245b91;
-  color: white;
-  padding: 10px 15px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 13px;
-  white-space: nowrap;
-}
+    .open-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
 
-.resource a:hover {
-  background: #173d65;
-}
+    .not-found {
+      padding: 32px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+    }
+    .not-found p { color: var(--muted); margin-bottom: 14px; }
 
-footer {
-  text-align: center;
-  color: #8290a0;
-  padding: 30px;
-  font-size: 13px;
-}
+    footer {
+      margin-top: 30px;
+      padding: 26px 16px 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
 
-@media(max-width:500px) {
-  .resource {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-</style>
+    @media (max-width: 600px) {
+      .brand span:last-child { font-size: 1rem; }
+      .banner { margin: 16px auto; padding: 26px 20px; border-radius: 20px; }
+      .resource { flex-direction: column; align-items: stretch; }
+      .open-btn { text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
 </head>
 
 <body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">⌂</span><span>University Hub</span></a>
+      <a class="back-link" href="index.html#departments">العودة للتخصصات →</a>
+    </div>
+  </header>
 
-<header>
-  <a href="index.html">← Back to Home</a>
-  <h1 id="subjectName">Subject</h1>
-  <p id="subjectDescription">University Learning Resources</p>
-</header>
+  <section class="banner">
+    <h1 id="subjectName" dir="auto">المادة</h1>
+    <p id="subjectDescription" dir="auto">موارد دراسية جامعية</p>
+  </section>
 
-<main class="container" id="content"></main>
+  <main class="container" id="content"></main>
 
-<footer>
-  University Learning Platform © 2026
-</footer>
+  <footer>
+    © <span id="year"></span> University Hub — جميع الحقوق محفوظة.
+  </footer>
 
-<script>
-
-// SUBJECTS DATABASE
-const subjects = {
-
-  biophysics: {
-    name: "Biophysics",
-    description: "Lectures, Tutorials and Practical Work",
-
-    sections: [
-      {
-        title: "📘 Lectures (Cours)",
-        files: [
+  <script>
+    // قاعدة بيانات المواد
+    // type: "pdf" لملف PDF، و "page" لصفحة داخل الموقع
+    // ملاحظة: أسماء المجلدات والملفات حساسة لحالة الأحرف على GitHub Pages
+    const subjects = {
+      biophysics: {
+        name: "Biophysics",
+        description: "محاضرات وتمارين وأعمال تطبيقية",
+        sections: [
           {
-            name: "Introduction to Biophysics",
-            file: "resources/biophysics/cours1.pdf"
+            title: "📘 المحاضرات (Cours)",
+            files: [
+              { name: "Introduction to Biophysics", file: "resources/Biophysics/cours1.pdf", type: "pdf" }
+            ]
+          },
+          {
+            title: "📝 الأعمال الموجهة (TD)",
+            files: [
+              { name: "Tutorial 1 - Diffusion and Osmosis", file: "resources/Biophysics/Tutorial_1_Diffusion_and_Osmosis.pdf", type: "pdf" }
+            ]
+          },
+          { title: "🔬 الأعمال التطبيقية (TP)", files: [] }
+        ]
+      },
+
+      genetics: {
+        name: "Genetics (الجينيتيك)",
+        description: "إذا واعرة نبسطوها إن شاء الله",
+        sections: [
+          {
+            title: "📘 الشابيتر الأول",
+            files: [
+              { name: "Chapter 01 - Génétique des populations", file: "lesson.html", type: "page" }
+            ]
+          },
+          {
+            title: "📘 الشابيتر الثاني",
+            files: [
+              {
+                name: "Suite des derniers chapitres de génétique des populations",
+                file: "resources/Genetics/Chapter02/suite des derniers chapitres de genetique des populations.pdf",
+                type: "pdf"
+              }
+            ]
+          },
+          {
+            title: "📝 تمارين",
+            files: [
+              { name: "Exos génétique des populations", file: "resources/Genetics/Exercices/exos genetique  des populations.pdf", type: "pdf" }
+            ]
           }
         ]
       },
 
-      {
-        title: "📝 Tutorials (TD)",
-        files: [
+      computer: {
+        name: "Computer Science",
+        description: "موارد علوم الحاسوب",
+        sections: [
           {
-            name: "Tutorial 1 - Diffusion and Osmosis",
-            file: "resources/biophysics/td1.pdf"
-          }
+            title: "📘 المحاضرات (Cours)",
+            files: [
+              { name: "Introduction", file: "resources/computer-science/cours1.pdf", type: "pdf" }
+            ]
+          },
+          { title: "📝 الأعمال الموجهة (TD)", files: [] },
+          { title: "🔬 الأعمال التطبيقية (TP)", files: [] }
         ]
-      },
-
-      {
-        title: "🔬 Practical Work (TP)",
-        files: []
       }
-    ]
-  },
+    };
 
-  genetics: {
-  name: "Genetics (الجينيتيك)",
-  description: "اذا واعرة نبسطوها ان شاء الله",
+    const content = document.getElementById("content");
+    const params = new URLSearchParams(window.location.search);
+    const subjectId = (params.get("subject") || "").trim().toLowerCase();
+    const subject = Object.prototype.hasOwnProperty.call(subjects, subjectId) ? subjects[subjectId] : null;
 
-  sections: [
-
-    {
-      title: "📘 الشابيتر الأول",
-      files: [
-        {
-  name: "Chapter 01 - Génétique des populations",
-  file: "lesson.html"
-        }
-      ]
-    },
-
-    {
-      title: "📘 الشابيتر الثاني",
-      files: [
-        {
-          name: "suite des derniers chapitres de genetique des populations",
-          file: "resources/Genetics/Chapter02/suite des derniers chapitres de genetique des populations.pdf"
-        }
-      ]
-    },
-
-    {
-      title: "📝 تمارين",
-      files: [
-        {
-          name: "exos genetique des populations",
-          file: "resources/Genetics/Exercices/exos genetique  des populations.pdf"
-        }
-      ]
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
 
-  ]
-},
+    if (subject) {
+      document.title = subject.name + " | University Hub";
+      document.getElementById("subjectName").textContent = subject.name;
+      document.getElementById("subjectDescription").textContent = subject.description;
 
-  computer: {
-    name: "Computer Science",
-    description: "Computer Science Resources",
+      subject.sections.forEach(section => {
+        const box = el("section", "section");
+        box.appendChild(el("h2", "", section.title));
 
-    sections: [
-      {
-        title: "📘 Lectures (Cours)",
-        files: [
-          {
-            name: "Introduction",
-            file: "resources/computer-science/cours1.pdf"
+        if (section.files.length === 0) {
+          box.appendChild(el("p", "empty", "لا توجد موارد متاحة بعد."));
+        }
+
+        section.files.forEach(item => {
+          const resource = el("div", "resource");
+
+          const info = el("div", "resource-info");
+          const title = el("strong", "", item.name);
+          title.dir = "auto";
+          info.appendChild(title);
+          info.appendChild(el("p", "", item.type === "pdf" ? "ملف PDF" : "صفحة الدرس"));
+
+          const link = el("a", "open-btn", item.type === "pdf" ? "فتح الملف ↗" : "فتح الدرس ←");
+          link.href = encodeURI(item.file);
+          if (item.type === "pdf") {
+            link.target = "_blank";
+            link.rel = "noopener";
           }
-        ]
-      },
 
-      {
-        title: "📝 Tutorials (TD)",
-        files: []
-      },
+          resource.appendChild(info);
+          resource.appendChild(link);
+          box.appendChild(resource);
+        });
 
-      {
-        title: "🔬 Practical Work (TP)",
-        files: []
-      }
-    ]
-  }
+        content.appendChild(box);
+      });
+    } else {
+      document.title = "المادة غير موجودة | University Hub";
+      document.getElementById("subjectName").textContent = "المادة غير موجودة";
+      document.getElementById("subjectDescription").textContent = "تأكد من الرابط أو اختر مادة من الصفحة الرئيسية.";
 
-};
-
-// GET SUBJECT FROM URL
-const params = new URLSearchParams(window.location.search);
-const subjectId = (params.get("subject") || "")
-  .trim()
-  .toLowerCase();
-
-const subject = subjects[subjectId];
-const content = document.getElementById("content");
-
-if (subject) {
-
-  document.title = subject.name + " - University Platform";
-
-  document.getElementById("subjectName").textContent =
-    subject.name;
-
-  document.getElementById("subjectDescription").textContent =
-    subject.description;
-
-  subject.sections.forEach(section => {
-
-    const box = document.createElement("section");
-    box.className = "section";
-
-    const heading = document.createElement("h2");
-    heading.textContent = section.title;
-    box.appendChild(heading);
-
-    if (section.files.length === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = "No resources available yet.";
-      box.appendChild(empty);
+      const box = el("div", "not-found");
+      box.appendChild(el("p", "", "لم نجد هذه المادة."));
+      const back = el("a", "open-btn", "العودة للصفحة الرئيسية");
+      back.href = "index.html";
+      back.style.display = "inline-block";
+      box.appendChild(back);
+      content.appendChild(box);
     }
 
-    section.files.forEach(item => {
-
-      const resource = document.createElement("div");
-      resource.className = "resource";
-
-      const info = document.createElement("div");
-
-      const title = document.createElement("strong");
-      title.textContent = item.name;
-
-      const description = document.createElement("p");
-      description.textContent = "PDF Document";
-
-      info.appendChild(title);
-      info.appendChild(description);
-
-      const link = document.createElement("a");
-      link.href = item.file;
-      link.textContent = "Open Lesson →";
-
-      resource.appendChild(info);
-      resource.appendChild(link);
-
-      box.appendChild(resource);
-
-    });
-
-    content.appendChild(box);
-
-  });
-
-} else {
-
-  document.getElementById("subjectName").textContent =
-    "Subject Not Found";
-
-  content.textContent =
-    "Please return to the homepage and select a subject.";
-
-}
-
-</script>
-
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
