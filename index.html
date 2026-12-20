@@ -8,60 +8,62 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
+  <style>
     :root {
       --navy: #0f172a;
       --blue: #2563eb;
       --blue-dark: #1e3a8a;
       --sky: #eff6ff;
-      --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --line: #e2e8f0;
-      --radius: 18px;
+      --radius: 20px;
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.09);
+      --header-h: 70px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 
     body {
       margin: 0;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       color: var(--text);
       line-height: 1.75;
+      overflow-x: clip;
       background:
         radial-gradient(900px 420px at 85% -5%, rgba(37, 99, 235, 0.16), transparent 60%),
         radial-gradient(700px 380px at 10% 10%, rgba(15, 23, 42, 0.09), transparent 55%),
-        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%) !important;
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      background-attachment: fixed;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
+    h1, h2, h3, p { margin: 0; }
 
-    .container {
-      width: min(1140px, calc(100% - 32px));
-      margin: 0 auto;
-    }
+    .container { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
 
-    /* Header احترافي وثابت */
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+    /* ---------- Header ---------- */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96) !important;
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--line);
       box-shadow: var(--shadow-sm);
     }
 
     .nav {
-      min-height: 74px;
+      min-height: var(--header-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
@@ -71,11 +73,13 @@
       font-weight: 800;
       font-size: 1.15rem;
       color: var(--navy);
+      white-space: nowrap;
     }
 
     .brand-mark {
       width: 42px;
       height: 42px;
+      flex-shrink: 0;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -85,58 +89,220 @@
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
     }
 
-    /* قسم الترحيب Hero */
-    .hero,
-    section.hero {
-      margin: 28px auto 24px;
-      padding: 40px 32px;
-      border-radius: 24px;
-      color: #fff !important;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%) !important;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero p,
-    section.hero p {
-      color: #dbeafe;
-    }
-
-    /* البطاقات والأقسام */
-    section, article, .card, .panel, .subject-card, .resource-card, .box {
-      background: var(--surface) !important;
-      border: 1px solid var(--line) !important;
-      border-radius: var(--radius) !important;
-      box-shadow: var(--shadow-sm);
-      opacity: 1 !important;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .card:hover, .subject-card:hover, .resource-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #bfdbfe !important;
-    }
-
-    /* الأزرار والروابط التفاعلية */
-    .btn, .cta, a[href*="subject"], a[href*="lesson"] {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
       border-radius: 12px;
+      background: #fff;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: 700;
-      background: var(--sky);
-      color: var(--blue-dark);
-      border: 1px solid #bfdbfe;
+      color: #334155;
+      border: 1px solid transparent;
       transition: all 0.2s ease;
     }
 
-    .btn:hover, .cta:hover, a[href*="subject"]:hover, a[href*="lesson"]:hover {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #1d4ed8;
+      background: var(--sky);
+      border-color: #bfdbfe;
     }
 
+    /* ---------- Hero ---------- */
+    .hero {
+      margin: 28px auto 24px;
+      width: min(1140px, calc(100% - 32px));
+      padding: 48px 40px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-panel { max-width: 720px; }
+    .eyebrow { font-size: 1rem; color: #dbeafe; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(1.7rem, 5.5vw, 2.9rem); line-height: 1.4; font-weight: 800; }
+    .hero p { margin-top: 14px; color: #dbeafe; font-size: 1.05rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-light { background: #fff; color: var(--blue-dark); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 28px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--navy); }
+    .section-head p { color: var(--muted); }
+
+    .search-wrap { position: relative; width: min(340px, 100%); }
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 40px 10px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    /* ---------- Cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      padding: 26px 22px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .card:nth-child(3n+2)::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .card:nth-child(3n+3)::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+    .card-icon { font-size: 2rem; line-height: 1.2; }
+    .card h3 { font-size: 1.15rem; font-weight: 800; }
+    .card p { color: var(--muted); }
+
+    .card-link {
+      align-self: flex-start;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-link:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+
+    .empty-state {
+      display: none;
+      margin-top: 16px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+    }
+
+    /* ---------- Resources ---------- */
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .resource {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .resource:hover { transform: translateY(-3px); border-color: #93c5fd; }
+    .resource > span:nth-child(2) { flex: 1; min-width: 0; }
+    .resource h3 { font-size: 1.02rem; font-weight: 800; }
+    .resource p { font-size: 0.9rem; color: var(--muted); }
+    .file-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      font-size: 1.5rem;
+      border-radius: 14px;
+      background: var(--sky);
+    }
+    .download { font-size: 0.85rem; font-weight: 700; color: var(--blue); white-space: nowrap; }
+
+    .notice {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+    }
+    .notice p { color: var(--muted); font-size: 0.93rem; }
+
+    /* ---------- Footer ---------- */
     footer {
       margin-top: 40px;
       padding: 28px 16px 38px;
@@ -144,231 +310,56 @@
       color: var(--muted);
       font-size: 0.92rem;
       border-top: 1px solid var(--line);
-      background: #ffffff;
+      background: #fff;
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      :root { --header-h: 64px; }
+
+      .nav { flex-wrap: wrap; padding: 10px 0; }
+      .brand { font-size: 1.05rem; }
+      .brand-mark { width: 38px; height: 38px; font-size: 18px; }
+
+      .menu-btn { display: inline-grid; place-items: center; }
+
+      .nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 8px 0 4px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 16px; font-size: 1rem; }
+
+      .hero { margin: 16px auto; padding: 28px 20px; border-radius: 20px; }
+      .hero p { font-size: 0.97rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+
+      .section-head h2 { font-size: 1.35rem; }
+      .search-wrap { width: 100%; }
+
+      .resource { flex-wrap: wrap; }
+      .download { width: 100%; text-align: left; }
     }
 
-    @media (max-width: 640px) {
-      .hero, section.hero { padding: 26px 20px; border-radius: 18px; }
-      .nav { min-height: 66px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
-      /* تلوين خيارات ومواد الصفحة الرئيسية بأسلوب عصري */
-.card, .subject-card, .resource-card, article {
-  position: relative;
-  overflow: hidden;
-  padding: 24px 22px !important;
-  border-radius: 20px !important;
-  border: 1px solid #e2e8f0 !important;
-  background: #ffffff !important;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06) !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-/* شريط علوي ملون يتغير تلقائياً لكل بطاقة */
-.card::before, .subject-card::before, .resource-card::before, article::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #2563eb, #38bdf8);
-}
-
-/* البطاقة الأولى (أزرق) */
-.card:nth-child(3n+1)::before, .subject-card:nth-child(3n+1)::before, article:nth-child(3n+1)::before {
-  background: linear-gradient(90deg, #1d4ed8, #38bdf8);
-}
-.card:nth-child(3n+1):hover, .subject-card:nth-child(3n+1):hover, article:nth-child(3n+1):hover {
-  border-color: #93c5fd !important;
-  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.14) !important;
-}
-
-/* البطاقة الثانية (أخضر زمردي) */
-.card:nth-child(3n+2)::before, .subject-card:nth-child(3n+2)::before, article:nth-child(3n+2)::before {
-  background: linear-gradient(90deg, #059669, #34d399);
-}
-.card:nth-child(3n+2):hover, .subject-card:nth-child(3n+2):hover, article:nth-child(3n+2):hover {
-  border-color: #6ee7b7 !important;
-  box-shadow: 0 16px 34px rgba(5, 150, 105, 0.14) !important;
-}
-
-/* البطاقة الثالثة (بنفسجي/نيلي) */
-.card:nth-child(3n+3)::before, .subject-card:nth-child(3n+3)::before, article:nth-child(3n+3)::before {
-  background: linear-gradient(90deg, #7c3aed, #a78bfa);
-}
-.card:nth-child(3n+3):hover, .subject-card:nth-child(3n+3):hover, article:nth-child(3n+3):hover {
-  border-color: #c4b5fd !important;
-  box-shadow: 0 16px 34px rgba(124, 58, 237, 0.14) !important;
-}
-
-/* حركة رفع خفيفة عند تمرير الماوس */
-.card:hover, .subject-card:hover, .resource-card:hover, article:hover {
-  transform: translateY(-5px);
-}
-
-/* تجميل الأزرار (دخول إلى المادة) */
-.btn, .cta, a[href*="subject"], a[href*="lesson"] {
-  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
-  color: #ffffff !important;
-  border: none !important;
-  padding: 10px 20px !important;
-  border-radius: 12px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.btn:hover, .cta:hover, a[href*="subject"]:hover, a[href*="lesson"]:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.30);
-  filter: brightness(1.06);
-}
-
-/* تحسين شريط البحث */
-input[type="search"], input[type="text"] {
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 14px !important;
-  padding: 10px 16px !important;
-  background: #f8fafc !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-input[type="search"]:focus, input[type="text"]:focus {
-  outline: none;
-  border-color: #2563eb !important;
-  background: #ffffff !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-}
-/* إصلاح شبكة المواد والموارد والامتحانات في الأسفل */
-#about,
-.about-grid,
-.features-grid,
-.resources-grid,
-.grid,
-.cards,
-.row {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
-  gap: 20px !important;
-  align-items: stretch;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
-/* بطاقات الأعمدة الثلاثة (المواد الدراسية / الدروس والملخصات / الامتحانات) */
-#about > div,
-#about > article,
-#about > .card,
-.features-grid > *,
-.resources-grid > * {
-  position: relative;
-  overflow: hidden;
-  padding: 24px 22px !important;
-  border-radius: 20px !important;
-  background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06) !important;
-}
-
-#about > :nth-child(1) { border-top: 4px solid #2563eb !important; }
-#about > :nth-child(2) { border-top: 4px solid #059669 !important; }
-#about > :nth-child(3) { border-top: 4px solid #7c3aed !important; }
-
-/* تنسيق الروابط والقوائم داخل هذه البطاقات */
-#about a,
-.card a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  color: #1e3a8a;
-  font-weight: 700;
-}
-
-#about ul,
-#about ol {
-  padding-right: 18px;
-  margin: 10px 0 0;
-}
-      /* تنسيق روابط شريط التنقل العلوي (الرئيسية، التخصصات، الموارد، حول الموقع) */
-header nav,
-.nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap;
-}
-
-header nav a,
-.nav-links a,
-.nav > a:not(.brand) {
-  display: inline-flex !important;
-  align-items: center !important;
-  padding: 8px 16px !important;
-  border-radius: 10px !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  color: #334155 !important;
-  background: transparent !important;
-  border: 1px solid transparent !important;
-  transition: all 0.2s ease !important;
-}
-
-header nav a:hover,
-.nav-links a:hover,
-.nav > a:not(.brand):hover {
-  color: #1d4ed8 !important;
-  background: #eff6ff !important;
-  border-color: #bfdbfe !important;
-}
-
-header nav a:first-child,
-.nav-links a:first-child {
-  color: #1d4ed8 !important;
-  background: #eff6ff !important;
-}
-      /* تثبيت الاتجاه ومنع تكدس العناصر داخل البطاقات */
-html, body {
-  direction: rtl;
-  text-align: right;
-  overflow-x: hidden;
-}
-
-/* حاوية البطاقات (سواء كانت grid أو flex) */
-.cards,
-.grid,
-.features-grid,
-.resources-grid,
-.subjects-grid,
-main .row {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
-  gap: 20px !important;
-  width: 100%;
-}
-
-/* إعادة ضبط البطاقة نفسها لتكون أفقية ومرتبة لا عمودية مضغوطة */
-.card,
-.subject-card,
-.resource-card,
-article {
-  writing-mode: horizontal-tb !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  min-width: 0;
-}
-
   </style>
-
 </head>
 
 <body>
   <header>
     <div class="container nav">
       <a class="brand" href="#home"><span class="brand-mark">⌂</span><span>University Hub</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="#home">الرئيسية</a>
         <a href="#departments">التخصصات</a>
@@ -380,15 +371,13 @@ article {
 
   <main>
     <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-panel">
-          <div class="eyebrow">مساحتك الجامعية في مكان واحد</div>
-          <h1>تعلّم، نظّم دراستك، وحقق أهدافك الجامعية.</h1>
-          <p>منصة بسيطة تساعدك على الوصول إلى المواد الدراسية والملخصات والملفات الجامعية بسهولة.</p>
-          <div class="hero-actions">
-            <a class="btn btn-light" href="#departments">استكشف التخصصات <span>←</span></a>
-            <a class="btn btn-outline" href="#resources">تصفح الموارد</a>
-          </div>
+      <div class="hero-panel">
+        <div class="eyebrow">مساحتك الجامعية في مكان واحد</div>
+        <h1>تعلّم، نظّم دراستك، وحقق أهدافك الجامعية.</h1>
+        <p>منصة بسيطة تساعدك على الوصول إلى المواد الدراسية والملخصات والملفات الجامعية بسهولة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#departments">استكشف التخصصات <span>←</span></a>
+          <a class="btn btn-outline" href="#resources">تصفح الموارد</a>
         </div>
       </div>
     </section>
@@ -405,15 +394,18 @@ article {
             <input id="searchInput" type="search" placeholder="ابحث عن تخصص أو مادة..." aria-label="البحث">
           </div>
         </div>
+
         <div class="grid" id="departmentGrid">
-          <article class="card searchable" data-search="علوم الطبيعة والحياة بيولوجيا بيولوجي">
+          <article class="card searchable" data-search="علوم الطبيعة والحياة بيولوجيا بيولوجي genetics">
             <div class="card-icon">🧬</div>
             <h3>Genetics</h3>
             <p>دروس وملخصات في علم الاحياء.</p>
-          <a class="card-link"
-   href="subject.html?subject=genetics">
-   دخول إلى المادة →
-</a>
+            <a class="card-link" href="subject.html?subject=genetics">دخول إلى المادة →</a>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>
+      </div>
     </section>
 
     <section class="section" id="resources">
@@ -425,28 +417,28 @@ article {
           </div>
         </div>
         <div class="resources">
-          <a class="resource" href="resources/lectures.pdf" target="_blank">
+          <a class="resource" href="resources/lectures.pdf" target="_blank" rel="noopener">
             <span class="file-icon">📄</span>
             <span><h3>المحاضرات والدروس</h3><p>ملفات PDF وملخصات المواد</p></span>
             <span class="download">فتح الملف ↗</span>
           </a>
-          <a class="resource" href="resources/summaries.pdf" target="_blank">
+          <a class="resource" href="resources/summaries.pdf" target="_blank" rel="noopener">
             <span class="file-icon">📝</span>
             <span><h3>الملخصات</h3><p>مراجعة مركزة لأهم الدروس</p></span>
             <span class="download">فتح الملف ↗</span>
           </a>
-          <a class="resource" href="resources/Biophysics/Tutorial_1_Diffusion_and_Osmosis.pdf" target="_blank">
+          <a class="resource" href="resources/Biophysics/Tutorial_1_Diffusion_and_Osmosis.pdf" target="_blank" rel="noopener">
             <span class="file-icon">✍️</span>
             <span><h3>الامتحانات والتمارين</h3><p>نماذج للتدرب والمراجعة</p></span>
             <span class="download">فتح الملف ↗</span>
           </a>
-          <a class="resource" href="resources/research.pdf" target="_blank">
+          <a class="resource" href="resources/research.pdf" target="_blank" rel="noopener">
             <span class="file-icon">🎓</span>
             <span><h3>البحوث والأعمال التطبيقية</h3><p>نماذج وتقارير جامعية</p></span>
             <span class="download">فتح الملف ↗</span>
           </a>
         </div>
-        <div class="notice" style="margin-top:18px">
+        <div class="notice">
           <span>💡</span>
           <div><strong>ملاحظة مهمة</strong><p>روابط الملفات أعلاه أمثلة فقط. أضف ملفات PDF الخاصة بك داخل مجلد باسم resources، ثم استبدل أسماء الملفات في الكود بأسمائها الحقيقية.</p></div>
         </div>
@@ -459,7 +451,7 @@ article {
           <div class="card-icon">🎯</div>
           <h3>حول University Hub</h3>
           <p>مبادرة تعليمية تهدف إلى جمع الموارد الجامعية وتنظيمها في مكان واحد، لتسهيل المراجعة وتبادل المعرفة بين الطلاب.</p>
-          <p style="margin-bottom:0">يمكنك تخصيص اسم الموقع وألوانه وأقسامه وإضافة روابط دروسك وملفاتك في أي وقت.</p>
+          <p>يمكنك تخصيص اسم الموقع وألوانه وأقسامه وإضافة روابط دروسك وملفاتك في أي وقت.</p>
         </div>
       </div>
     </section>
@@ -473,6 +465,7 @@ article {
   </footer>
 
   <script>
+    // البحث
     const searchInput = document.getElementById('searchInput');
     const cards = [...document.querySelectorAll('.searchable')];
     const emptyState = document.getElementById('emptyState');
@@ -481,7 +474,7 @@ article {
       const query = searchInput.value.trim().toLowerCase();
       let visible = 0;
       cards.forEach(card => {
-        const text = (card.innerText + ' ' + card.dataset.search).toLowerCase();
+        const text = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
         const match = text.includes(query);
         card.style.display = match ? '' : 'none';
         if (match) visible++;
@@ -489,12 +482,30 @@ article {
       emptyState.style.display = visible ? 'none' : 'block';
     });
 
+    // القائمة في الهاتف
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? '✕' : '☰';
+    }
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // تمييز الرابط النشط حسب القسم الظاهر
+    const links = [...navLinks.querySelectorAll('a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => s && observer.observe(s));
+
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
