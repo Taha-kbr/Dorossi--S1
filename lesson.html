@@ -293,69 +293,84 @@
     // بيانات الشابيترات: أضف شابيتراً جديداً بنسخ أحد الكتل وتغيير رقمه
     // أسماء المجلدات والملفات حساسة لحالة الأحرف على GitHub Pages
     const SUBJECTS = {
-      genetics: { name: 'Genetics', chapters: {
-      '1': {
-        title: 'Génétique des populations',
-        pdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
-        summaryPdf: 'resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf',
-        video: 'https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U',
-        points: [
-          ['وراثة العشائر', 'تتبع تغير تردد الأليلات والأنماط الوراثية عبر الأجيال.'],
-          ['مؤشرات التنوع', 'تعدد الأشكال الوراثية ونسبة تغاير الزيجوت.'],
-          ['القوى التطورية', 'الانتخاب الطبيعي، الانحراف الوراثي، الهجرة، والطفرات.']
-        ],
-        glossary: [
-          ['Génétique des populations', 'وراثة العشائر / الجماعات.'],
-          ['Fréquence allélique', 'تردد الأليل.'],
-          ['Dérive génétique', 'الانحراف الوراثي.'],
-          ['Flux génique', 'التدفق الجيني (الهجرة).']
-        ]
+      genetics: {
+        name: 'Genetics',
+        chapters: {
+          '1': {
+            title: 'Génétique des populations',
+            pdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
+            summaryPdf: 'resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf',
+            video: 'https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U',
+            points: [
+              ['وراثة العشائر', 'تتبع تغير تردد الأليلات والأنماط الوراثية عبر الأجيال.'],
+              ['مؤشرات التنوع', 'تعدد الأشكال الوراثية ونسبة تغاير الزيجوت.'],
+              ['القوى التطورية', 'الانتخاب الطبيعي، الانحراف الوراثي، الهجرة، والطفرات.']
+            ],
+            glossary: [
+              ['Génétique des populations', 'وراثة العشائر / الجماعات.'],
+              ['Fréquence allélique', 'تردد الأليل.'],
+              ['Dérive génétique', 'الانحراف الوراثي.'],
+              ['Flux génique', 'التدفق الجيني (الهجرة).']
+            ]
+          },
+          '2': {
+            title: 'Génétique des populations (suite)',
+            pdf: 'resources/Genetics/Chapter02/suite des derniers chapitres de genetique des populations.pdf',
+            summaryPdf: 'resources/Genetics/Resume_genetique_population_bilingue(1).pdf',
+            video: 'https://youtu.be/mpFathSfnYk?si=HpyfkcASltbK_9zZ',
+            points: [],
+            glossary: []
+          },
+          'exercises': {
+            label: 'تمارين • Genetics',
+            originalLabel: 'التمارين',
+            title: 'Exos - Génétique des populations',
+            pdf: 'resources/Genetics/Exercices/exos genetique  des populations.pdf',
+            summaryPdf: '',
+            video: '',
+            points: [],
+            glossary: []
+          }
+        }
       },
-      '2': {
-        title: 'Génétique des populations (suite)',
-        pdf: 'resources/Genetics/Chapter02/suite des derniers chapitres de genetique des populations.pdf',
-        summaryPdf: 'resources/Genetics/Resume_genetique_population_bilingue(1).pdf'
-        video: ''https://youtu.be/mpFathSfnYk?si=HpyfkcASltbK_9zZ'
-        points: [],       // مثال: ['العنوان', 'الشرح']
-        glossary: []      // مثال: ['Mot français', 'الترجمة']
-      },
-      'exercises': {
-        label: 'تمارين • Genetics',
-        originalLabel: 'التمارين',
-        title: 'Exos - Génétique des populations',
-        pdf: 'resources/Genetics/Exercices/exos genetique  des populations.pdf',
-        summaryPdf: '',   // مسار PDF التصحيح أو الملخص إن وُجد
-        video: '',        // رابط فيديو شرح التمارين إن وُجد
-        points: [],       // مثال: ['التمرين 1', 'فكرة الحل']
-        glossary: []      // مثال: ['Mot français', 'الترجمة']
-      }
-      } },
 
-      nutrition: { name: 'Nutrition', chapters: {
-      '1': {
-        title: 'Nutrition - Chapitre 1',   // غيّر العنوان
-        pdf: ''resources/Genetics/cours-L3-chap-01-1.pdf'
-        summaryPdf: '',   // مسار PDF الملخص
-        video: '',        // رابط فيديو الشرح
-        points: [],       // ['العنوان', 'الشرح']
-        glossary: []      // ['Mot français', 'الترجمة']
-      },
-      '2': {
-        title: 'Nutrition - Chapitre 2',
-        pdf: 'resources/Genetics/Cours-L3-chap-02-1.pdf'
-        , summaryPdf: '', video: '', points: [], glossary: []
-      },
-      '3': {
-        title: 'Nutrition - Chapitre 3',
-        pdf: 'resources/Genetics/Cours_L3_Chapitre-03.pdf'
-        , summaryPdf: '', video: '', points: [], glossary: []
-      },
-      '4': {
-        title: 'Nutrition - Chapitre 4',
-        pdf: 'resources/Genetics/Cours_L3_Chapitre_04.pdf'
-        , summaryPdf: '', video: '', points: [], glossary: []
+      nutrition: {
+        name: 'Nutrition',
+        chapters: {
+          '1': {
+            title: 'Nutrition - Chapitre 1',
+            pdf: 'resources/Genetics/cours-L3-chap-01-1.pdf',
+            summaryPdf: '',
+            video: '',
+            points: [],
+            glossary: []
+          },
+          '2': {
+            title: 'Nutrition - Chapitre 2',
+            pdf: 'resources/Genetics/Cours-L3-chap-02-1.pdf',
+            summaryPdf: '',
+            video: '',
+            points: [],
+            glossary: []
+          },
+          '3': {
+            title: 'Nutrition - Chapitre 3',
+            pdf: 'resources/Genetics/Cours_L3_Chapitre-03.pdf',
+            summaryPdf: '',
+            video: '',
+            points: [],
+            glossary: []
+          },
+          '4': {
+            title: 'Nutrition - Chapitre 4',
+            pdf: 'resources/Genetics/Cours_L3_Chapitre_04.pdf',
+            summaryPdf: '',
+            video: '',
+            points: [],
+            glossary: []
+          }
+        }
       }
-      } }
     };
 
     const $ = id => document.getElementById(id);
