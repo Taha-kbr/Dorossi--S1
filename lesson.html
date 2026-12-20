@@ -3,314 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Genétique des populations | Dorossi--S1</title>
+  <title>Génétique des populations | University Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1120;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
+      --sky: #eff6ff;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #0f172a;
+      --soft: #f8fafc;
+      --text: #0f172a;
       --muted: #475569;
       --line: #e2e8f0;
-      --brand: #1d4ed8;
-      --brand-2: #0ea5e9;
-      --brand-tint: #eff6ff;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow-lg: 0 20px 45px rgba(2, 6, 23, 0.14);
-      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.09);
     }
 
     * { box-sizing: border-box; }
-    html, body {
+
+    body {
       margin: 0;
-      padding: 0;
-      font-family: 'Cairo', system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(1000px 460px at 90% -10%, rgba(14, 165, 233, 0.16), transparent 60%),
-        linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
-      min-height: 100vh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text);
       line-height: 1.75;
+      overflow-x: clip;
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(15, 23, 42, 0.09), transparent 55%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      background-attachment: fixed;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
-    .container {
-      width: min(1140px, calc(100% - 32px));
-      margin: 0 auto;
+    .container { width: min(1000px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
     }
-
-    /* Hero Header */
-    .hero {
-      background: linear-gradient(135deg, #090f1d 0%, #172554 52%, #1d4ed8 100%);
-      color: #fff;
-      padding: 26px 0 36px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
+    .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; color: var(--navy); white-space: nowrap; }
+    .brand-mark {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px;
+      display: grid; place-items: center; color: #fff; font-size: 18px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
     }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.92rem;
+    .back-link {
+      padding: 8px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+      color: #1d4ed8; background: var(--sky); border: 1px solid #bfdbfe; white-space: nowrap;
       transition: background 0.2s ease;
     }
+    .back-link:hover { background: #dbeafe; }
 
-    .back-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
+    /* ---------- Banner ---------- */
+    .banner {
+      margin: 24px auto 18px;
+      width: min(1000px, calc(100% - 32px));
+      padding: 34px 32px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      box-shadow: var(--shadow-md);
+    }
     .chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.22);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #e0f2fe;
-      font-weight: 700;
-      font-size: 0.86rem;
+      display: inline-block; margin-bottom: 10px; padding: 3px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; color: #e0f2fe;
+      background: rgba(125, 211, 252, 0.2); border: 1px solid rgba(125, 211, 252, 0.35);
     }
+    .banner h1 { font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1.4; font-weight: 800; }
+    .banner p { margin-top: 8px; color: #dbeafe; }
 
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .hero p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 1rem;
-    }
-
-    /* Tabs */
+    /* ---------- Tabs ---------- */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      padding: 10px;
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      padding: 8px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--line);
+      border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
-      margin: -20px 0 22px;
-      position: relative;
-      z-index: 2;
     }
-
     .tab-btn {
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
+      padding: 11px 8px;
       border: 1px solid transparent;
+      border-radius: 14px;
       background: transparent;
       color: var(--muted);
       font-weight: 800;
       font-size: 0.98rem;
       transition: all 0.2s ease;
     }
-
-    .tab-btn:hover {
-      background: var(--brand-tint);
-      color: var(--brand);
-    }
-
+    .tab-btn:hover { background: var(--sky); color: #1d4ed8; }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
       color: #fff;
-      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
     }
 
-    /* Panels */
+    /* ---------- Panels ---------- */
     .panel {
       display: none;
+      margin-bottom: 40px;
+      padding: 24px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 44px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
-
     .panel.active { display: block; }
 
     .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line);
     }
+    .panel-title { font-size: 1.2rem; font-weight: 800; }
 
-    .panel-title {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 800;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: var(--soft); color: var(--text);
+      font-weight: 700; font-size: 0.9rem; transition: all 0.18s ease;
     }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--brand);
-      background: var(--brand-tint);
-      color: var(--brand);
-    }
-
-    .btn.primary {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
-
-    .btn.primary:hover { background: #1e40af; }
+    .btn:hover:not(:disabled):not(.static) { border-color: var(--blue); background: var(--sky); color: var(--blue); }
+    .btn.primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: transparent; color: #fff; }
+    .btn.primary:hover:not(:disabled) { background: #1e40af; color: #fff; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.static { cursor: default; min-width: 74px; }
+    .btn[hidden] { display: none; }
 
     .reader-shell {
-      background: #0f172a;
-      border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 14px;
       max-height: 78vh;
       overflow: auto;
-      text-align: center;
+      background: #0f172a;
+      border-radius: 14px;
+      -webkit-overflow-scrolling: touch;
     }
+    .reader-canvas { display: block; margin-inline: auto; background: #fff; border-radius: 6px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
+    .reader-fallback { display: block; width: 100%; height: 70vh; border: 0; border-radius: 8px; background: #fff; }
 
-    .reader-canvas {
-      max-width: 100%;
-      height: auto;
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
+    .status { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+    .status:empty { display: none; }
 
-    .sub-switcher {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #090f1d;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
+    .sub-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #090f1d; border-radius: 14px; }
+    .video-box iframe, .video-box video { width: 100%; height: 100%; border: 0; display: block; }
 
     .notes {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-right: 4px solid var(--brand);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
       margin-bottom: 18px;
+      padding: 18px 20px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--blue);
+      border-radius: 14px;
     }
-
-    .notes h3 { margin: 0 0 10px; color: var(--brand); font-size: 1.08rem; }
-    .notes ul { margin: 0; padding-right: 20px; }
+    .notes h3 { margin-bottom: 8px; font-size: 1.08rem; color: var(--blue); }
+    .notes ul { margin: 0; padding-inline-start: 20px; }
     .notes li { margin-bottom: 8px; }
+    .notes li:last-child { margin-bottom: 0; }
 
-    .status {
-      margin: 12px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
+    footer {
+      padding: 26px 16px 34px; text-align: center; color: var(--muted); font-size: 0.92rem;
+      border-top: 1px solid var(--line); background: #fff;
     }
 
-    @media (max-width: 680px) {
-      .tabs { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .banner { margin: 16px auto 14px; padding: 24px 20px; border-radius: 20px; }
+      .tab-btn { font-size: 0.88rem; padding: 10px 4px; }
       .panel { padding: 16px; }
+      .reader-shell { padding: 8px; }
+      .toolbar .btn { padding: 8px 12px; }
     }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-
-  <header class="hero">
-    <div class="container">
-      <div class="topbar">
-        <a class="back-btn" href="subject.html?subject=genetics">← العودة إلى Genetics</a>
-        <span class="chip">Chapter 01 • Genetics</span>
-      </div>
-      <h1 id="lesson-title">Genétique des populations</h1>
-      <p>منصة Dorossi--S1 — استعراض الدرس الأصلي، الملخص (PDF + فيديو)، والترجمة العربية.</p>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">⌂</span><span>University Hub</span></a>
+      <a class="back-link" href="subject.html?subject=genetics">العودة إلى Genetics →</a>
     </div>
   </header>
 
+  <section class="banner">
+    <span class="chip">Chapter 01 • Genetics</span>
+    <h1 id="lessonTitle" dir="auto">Génétique des populations</h1>
+    <p>الدرس الأصلي، الملخص (PDF + فيديو)، والترجمة العربية للمصطلحات.</p>
+  </section>
+
   <main class="container">
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" role="tab" data-target="panel-original">الدرس الأصلي</button>
-      <button class="tab-btn" type="button" role="tab" data-target="panel-summary">الملخص</button>
-      <button class="tab-btn" type="button" role="tab" data-target="panel-translation">الترجمة العربية</button>
+    <div class="tabs" role="tablist" aria-label="أقسام الدرس">
+      <button class="tab-btn active" type="button" role="tab" id="tab-original" aria-selected="true" aria-controls="panel-original" data-target="panel-original">الدرس الأصلي</button>
+      <button class="tab-btn" type="button" role="tab" id="tab-summary" aria-selected="false" aria-controls="panel-summary" data-target="panel-summary">الملخص</button>
+      <button class="tab-btn" type="button" role="tab" id="tab-translation" aria-selected="false" aria-controls="panel-translation" data-target="panel-translation">الترجمة العربية</button>
     </div>
 
     <!-- الدرس الأصلي -->
-    <section id="panel-original" class="panel active" role="tabpanel">
+    <section id="panel-original" class="panel active" role="tabpanel" aria-labelledby="tab-original">
       <div class="panel-head">
-        <h2 class="panel-title">الدرس الأصلي (PDF Reader)</h2>
+        <h2 class="panel-title">الدرس الأصلي</h2>
         <div class="toolbar">
-          <button id="orig-prev" class="btn" type="button">السابق</button>
-          <span id="orig-info" class="btn" style="cursor:default;">1 / 1</span>
-          <button id="orig-next" class="btn" type="button">التالي</button>
-          <button id="orig-zoom-out" class="btn" type="button">−</button>
-          <button id="orig-zoom-in" class="btn" type="button">+</button>
-          <a id="orig-open" class="btn primary" href="#" target="_blank" rel="noopener">فتح PDF ↗</a>
+          <button id="orig-prev" class="btn" type="button" disabled>السابق</button>
+          <span id="orig-info" class="btn static">– / –</span>
+          <button id="orig-next" class="btn" type="button" disabled>التالي</button>
+          <button id="orig-zoom-out" class="btn" type="button" aria-label="تصغير">−</button>
+          <button id="orig-zoom-in" class="btn" type="button" aria-label="تكبير">+</button>
+          <a id="orig-open" class="btn primary" href="#" target="_blank" rel="noopener" hidden>فتح PDF ↗</a>
         </div>
       </div>
-
-      <div id="orig-wrap" class="reader-shell">
-        <canvas id="orig-canvas" class="reader-canvas"></canvas>
-      </div>
+      <div id="orig-wrap" class="reader-shell"><canvas id="orig-canvas" class="reader-canvas"></canvas></div>
       <p id="orig-status" class="status"></p>
     </section>
 
     <!-- الملخص -->
-    <section id="panel-summary" class="panel" role="tabpanel">
+    <section id="panel-summary" class="panel" role="tabpanel" aria-labelledby="tab-summary">
       <div class="panel-head">
-        <h2 class="panel-title">الملخص (PDF + شرح فيديو)</h2>
+        <h2 class="panel-title">الملخص</h2>
         <div class="toolbar">
-          <a id="sum-open" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">فتح PDF الملخص ↗</a>
-          <a id="vid-open" class="btn primary" href="#" target="_blank" rel="noopener" style="display:none;">فتح الفيديو ↗</a>
+          <a id="sum-open" class="btn" href="#" target="_blank" rel="noopener" hidden>فتح PDF الملخص ↗</a>
+          <a id="vid-open" class="btn primary" href="#" target="_blank" rel="noopener" hidden>فتح الفيديو ↗</a>
         </div>
       </div>
 
@@ -330,232 +260,247 @@
 
       <div id="sum-pdf-section">
         <div class="toolbar" style="margin-bottom:10px;">
-          <button id="sum-prev" class="btn" type="button">السابق</button>
-          <span id="sum-info" class="btn" style="cursor:default;">1 / 1</span>
-          <button id="sum-next" class="btn" type="button">التالي</button>
+          <button id="sum-prev" class="btn" type="button" disabled>السابق</button>
+          <span id="sum-info" class="btn static">– / –</span>
+          <button id="sum-next" class="btn" type="button" disabled>التالي</button>
+          <button id="sum-zoom-out" class="btn" type="button" aria-label="تصغير">−</button>
+          <button id="sum-zoom-in" class="btn" type="button" aria-label="تكبير">+</button>
         </div>
-        <div id="sum-wrap" class="reader-shell">
-          <canvas id="sum-canvas" class="reader-canvas"></canvas>
-        </div>
+        <div id="sum-wrap" class="reader-shell"><canvas id="sum-canvas" class="reader-canvas"></canvas></div>
         <p id="sum-status" class="status"></p>
       </div>
 
-      <div id="sum-video-section" style="display:none;">
+      <div id="sum-video-section" hidden>
         <div id="video-box" class="video-box"></div>
         <p id="video-status" class="status"></p>
       </div>
     </section>
 
     <!-- الترجمة العربية -->
-    <section id="panel-translation" class="panel" role="tabpanel">
+    <section id="panel-translation" class="panel" role="tabpanel" aria-labelledby="tab-translation">
       <div class="panel-head">
         <h2 class="panel-title">الترجمة العربية للمصطلحات</h2>
       </div>
       <div class="notes">
         <h3>قاموس الفصل</h3>
         <ul>
-          <li><strong>Genétique des populations:</strong> وراثة العشائر / الجماعات.</li>
-          <li><strong>Fréquence allélique:</strong> تردد الأليل.</li>
-          <li><strong>Dérive génétique:</strong> الانحراف الوراثي.</li>
-          <li><strong>Flux génique:</strong> التدفق الجيني (الهجرة).</li>
+          <li><strong dir="ltr">Génétique des populations:</strong> وراثة العشائر / الجماعات.</li>
+          <li><strong dir="ltr">Fréquence allélique:</strong> تردد الأليل.</li>
+          <li><strong dir="ltr">Dérive génétique:</strong> الانحراف الوراثي.</li>
+          <li><strong dir="ltr">Flux génique:</strong> التدفق الجيني (الهجرة).</li>
         </ul>
       </div>
     </section>
   </main>
 
+  <footer>© <span id="year"></span> University Hub — جميع الحقوق محفوظة.</footer>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
   (function () {
+    // أسماء المجلدات والملفات حساسة لحالة الأحرف على GitHub Pages
     const CONFIG = {
-      title: 'Genétique des populations',
+      title: 'Génétique des populations',
       originalPdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
       summaryPdf: 'resources/Genetics/Chapter 01/Summary/وراثة العشائر.pdf',
       summaryVideo: 'https://youtu.be/N9U1DuxrutI?si=P8Q24gZ1T_G_7p0U'
     };
 
+    const $ = id => document.getElementById(id);
     const params = new URLSearchParams(window.location.search);
     const title = (params.get('title') || CONFIG.title).trim();
     const originalUrl = (params.get('lesson') || params.get('pdf') || CONFIG.originalPdf).trim();
     const summaryUrl = (params.get('summary') || CONFIG.summaryPdf).trim();
     const videoUrl = (params.get('video') || CONFIG.summaryVideo).trim();
 
-    if (title) {
-      document.title = title + ' | Dorossi--S1';
-      document.getElementById('lesson-title').textContent = title;
-    }
+    document.title = title + ' | University Hub';
+    $('lessonTitle').textContent = title;
+    $('year').textContent = new Date().getFullYear();
 
     function encodePath(path) {
       if (!path || /^https?:\/\//i.test(path)) return path;
       return path.split('/').map(seg => {
         try { return encodeURIComponent(decodeURIComponent(seg)); }
-        catch { return encodeURIComponent(seg); }
+        catch (e) { return encodeURIComponent(seg); }
       }).join('/');
     }
 
     function toYoutubeEmbed(url) {
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return m ? `https://www.youtube.com/embed/${m[1]}` : '';
+      return m ? 'https://www.youtube.com/embed/' + m[1] : '';
     }
 
-    // Tabs + hash support
-    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-    const panels = Array.from(document.querySelectorAll('.panel'));
-    const hashMap = {
-      'panel-original': '#original',
-      'panel-summary': '#summary',
-      'panel-translation': '#translation'
-    };
-
-    function setTab(targetId, updateHash) {
-      const exists = panels.some(p => p.id === targetId);
-      const finalId = exists ? targetId : 'panel-original';
-      panels.forEach(p => p.classList.toggle('active', p.id === finalId));
-      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.target === finalId));
-      if (updateHash && history.replaceState) {
-        history.replaceState(null, '', hashMap[finalId] || '#original');
-      }
-    }
-
-    tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.target, true)));
-    const initialByHash = Object.entries(hashMap).find(([, h]) => h === window.location.hash);
-    setTab(initialByHash ? initialByHash[0] : 'panel-original', false);
-
-    // PDF.js Reader helper
+    /* ---------- قارئ PDF ---------- */
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    function initPdfReader(opts) {
-      const { url, canvasId, infoId, prevId, nextId, zoomInId, zoomOutId, openId, wrapId, statusId, initialScale } = opts;
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext('2d');
-      const infoEl = document.getElementById(infoId);
-      const prevBtn = prevId ? document.getElementById(prevId) : null;
-      const nextBtn = nextId ? document.getElementById(nextId) : null;
-      const zoomInBtn = zoomInId ? document.getElementById(zoomInId) : null;
-      const zoomOutBtn = zoomOutId ? document.getElementById(zoomOutId) : null;
-      const openEl = openId ? document.getElementById(openId) : null;
-      const wrapEl = document.getElementById(wrapId);
-      const statusEl = document.getElementById(statusId);
+    function createReader(o) {
+      const canvas = $(o.canvas), ctx = canvas.getContext('2d');
+      const info = $(o.info), prev = $(o.prev), next = $(o.next);
+      const wrap = $(o.wrap), status = $(o.status);
+      const openEl = o.open ? $(o.open) : null;
+      const safeUrl = encodePath(o.url);
 
-      if (!url) {
-        statusEl.textContent = 'لم يتم تحديد رابط PDF بعد.';
-        return;
+      let doc = null, pageNum = 1, zoom = 1;
+      let started = false, rendering = false, pending = false;
+
+      if (openEl && safeUrl) { openEl.href = safeUrl; openEl.hidden = false; }
+
+      async function paint() {
+        if (!doc || wrap.clientWidth === 0) return; // اللوح مخفي حالياً
+        if (rendering) { pending = true; return; }
+        rendering = true;
+        try {
+          do {
+            pending = false;
+            const page = await doc.getPage(pageNum);
+            const base = page.getViewport({ scale: 1 });
+            const fit = Math.max(wrap.clientWidth - 30, 200) / base.width;
+            const cssScale = fit * zoom;
+            const dpr = window.devicePixelRatio || 1;
+            const vp = page.getViewport({ scale: cssScale * dpr });
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            canvas.style.width = (vp.width / dpr) + 'px';
+            canvas.style.height = (vp.height / dpr) + 'px';
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            info.textContent = pageNum + ' / ' + doc.numPages;
+            prev.disabled = pageNum <= 1;
+            next.disabled = pageNum >= doc.numPages;
+          } while (pending);
+        } catch (e) {
+          status.textContent = 'حدث خطأ أثناء عرض الصفحة.';
+        }
+        rendering = false;
       }
 
-      const safeUrl = encodePath(url);
-      if (openEl) {
-        openEl.href = safeUrl;
-        openEl.style.display = 'inline-flex';
+      function showFallback() {
+        canvas.hidden = true;
+        status.textContent = 'تعذر العرض داخل الصفحة. يمكنك استخدام الإطار أدناه أو فتح الملف مباشرة.';
+        const frame = document.createElement('iframe');
+        frame.className = 'reader-fallback';
+        frame.src = safeUrl;
+        frame.title = 'عرض PDF';
+        wrap.appendChild(frame);
       }
 
-      if (!window.pdfjsLib) {
-        statusEl.textContent = 'تعذر تحميل مكتبة PDF.js؛ افتح الملف من زر الفتح.';
-        return;
-      }
+      prev.addEventListener('click', () => { if (pageNum > 1) { pageNum--; paint(); } });
+      next.addEventListener('click', () => { if (doc && pageNum < doc.numPages) { pageNum++; paint(); } });
+      $(o.zoomIn).addEventListener('click', () => { zoom = Math.min(3, +(zoom + 0.25).toFixed(2)); paint(); });
+      $(o.zoomOut).addEventListener('click', () => { zoom = Math.max(0.5, +(zoom - 0.25).toFixed(2)); paint(); });
 
-      let doc = null;
-      let pageNum = 1;
-      let scale = initialScale || 1.2;
-
-      async function render(num) {
-        if (!doc) return;
-        const page = await doc.getPage(num);
-        const vp = page.getViewport({ scale });
-        canvas.width = vp.width;
-        canvas.height = vp.height;
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        infoEl.textContent = `${num} / ${doc.numPages}`;
-        if (prevBtn) prevBtn.disabled = num <= 1;
-        if (nextBtn) nextBtn.disabled = num >= doc.numPages;
-      }
-
-      prevBtn?.addEventListener('click', () => { if (pageNum > 1) { pageNum--; render(pageNum); } });
-      nextBtn?.addEventListener('click', () => { if (doc && pageNum < doc.numPages) { pageNum++; render(pageNum); } });
-      zoomInBtn?.addEventListener('click', () => { scale = Math.min(2.4, +(scale + 0.2).toFixed(2)); render(pageNum); });
-      zoomOutBtn?.addEventListener('click', () => { scale = Math.max(0.7, +(scale - 0.2).toFixed(2)); render(pageNum); });
-
-      pdfjsLib.getDocument(safeUrl).promise
-        .then(loaded => {
-          doc = loaded;
-          statusEl.textContent = '';
-          render(pageNum);
-        })
-        .catch(() => {
-          statusEl.textContent = 'تعذر العرض داخل Canvas؛ تم إضافة إطار بديل أو يمكنك الفتح مباشرة.';
-          const iframe = document.createElement('iframe');
-          iframe.src = safeUrl;
-          iframe.style.cssText = 'width:100%;height:70vh;border:0;border-radius:10px;margin-top:10px;background:#fff;';
-          wrapEl.appendChild(iframe);
-        });
+      return {
+        // يبدأ التحميل عند أول ظهور للوح فقط
+        start() {
+          if (started) { paint(); return; }
+          started = true;
+          if (!safeUrl) { status.textContent = 'لم يتم تحديد رابط PDF بعد.'; return; }
+          if (!window.pdfjsLib) { showFallback(); return; }
+          status.textContent = 'جارٍ تحميل الملف...';
+          pdfjsLib.getDocument(safeUrl).promise
+            .then(loaded => { doc = loaded; status.textContent = ''; paint(); })
+            .catch(showFallback);
+        },
+        repaint: paint
+      };
     }
 
-    initPdfReader({
-      url: originalUrl,
-      canvasId: 'orig-canvas',
-      infoId: 'orig-info',
-      prevId: 'orig-prev',
-      nextId: 'orig-next',
-      zoomInId: 'orig-zoom-in',
-      zoomOutId: 'orig-zoom-out',
-      openId: 'orig-open',
-      wrapId: 'orig-wrap',
-      statusId: 'orig-status',
-      initialScale: 1.25
+    const original = createReader({
+      url: originalUrl, canvas: 'orig-canvas', info: 'orig-info', prev: 'orig-prev', next: 'orig-next',
+      zoomIn: 'orig-zoom-in', zoomOut: 'orig-zoom-out', open: 'orig-open', wrap: 'orig-wrap', status: 'orig-status'
+    });
+    const summary = createReader({
+      url: summaryUrl, canvas: 'sum-canvas', info: 'sum-info', prev: 'sum-prev', next: 'sum-next',
+      zoomIn: 'sum-zoom-in', zoomOut: 'sum-zoom-out', open: 'sum-open', wrap: 'sum-wrap', status: 'sum-status'
     });
 
-    initPdfReader({
-      url: summaryUrl,
-      canvasId: 'sum-canvas',
-      infoId: 'sum-info',
-      prevId: 'sum-prev',
-      nextId: 'sum-next',
-      openId: 'sum-open',
-      wrapId: 'sum-wrap',
-      statusId: 'sum-status',
-      initialScale: 1.15
-    });
+    /* ---------- التبويبات ---------- */
+    const tabBtns = [...document.querySelectorAll('.tab-btn')];
+    const panels = [...document.querySelectorAll('.panel')];
+    const hashMap = { 'panel-original': '#original', 'panel-summary': '#summary', 'panel-translation': '#translation' };
+    let currentPanel = 'panel-original';
 
-    // Summary sub-switcher (PDF vs Video)
-    const sumPdfSec = document.getElementById('sum-pdf-section');
-    const sumVidSec = document.getElementById('sum-video-section');
-    const btnSumPdf = document.getElementById('show-sum-pdf');
-    const btnSumVid = document.getElementById('show-sum-video');
+    function activate() {
+      if (currentPanel === 'panel-original') original.start();
+      if (currentPanel === 'panel-summary' && !$('sum-pdf-section').hidden) summary.start();
+    }
 
-    btnSumPdf.addEventListener('click', () => {
-      sumPdfSec.style.display = 'block';
-      sumVidSec.style.display = 'none';
-      btnSumPdf.classList.add('primary');
-      btnSumVid.classList.remove('primary');
-    });
+    function setTab(targetId, updateHash) {
+      currentPanel = panels.some(p => p.id === targetId) ? targetId : 'panel-original';
+      panels.forEach(p => p.classList.toggle('active', p.id === currentPanel));
+      tabBtns.forEach(b => {
+        const on = b.dataset.target === currentPanel;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on);
+      });
+      if (updateHash && history.replaceState) history.replaceState(null, '', hashMap[currentPanel]);
+      if (currentPanel !== 'panel-summary') stopVideo();
+      activate();
+    }
 
-    btnSumVid.addEventListener('click', () => {
-      sumPdfSec.style.display = 'none';
-      sumVidSec.style.display = 'block';
-      btnSumVid.classList.add('primary');
-      btnSumPdf.classList.remove('primary');
-    });
+    function tabFromHash() {
+      const hit = Object.entries(hashMap).find(([, h]) => h === window.location.hash);
+      return hit ? hit[0] : 'panel-original';
+    }
 
-    // Video setup
-    const vidOpen = document.getElementById('vid-open');
-    const vidBox = document.getElementById('video-box');
-    const vidStatus = document.getElementById('video-status');
+    tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.target, true)));
+    window.addEventListener('hashchange', () => setTab(tabFromHash(), false));
 
-    if (videoUrl) {
-      vidOpen.href = videoUrl;
-      vidOpen.style.display = 'inline-flex';
+    /* ---------- الملخص: PDF أو فيديو ---------- */
+    const sumPdfSec = $('sum-pdf-section'), sumVidSec = $('sum-video-section');
+    const btnPdf = $('show-sum-pdf'), btnVid = $('show-sum-video');
+    const vidBox = $('video-box'), vidStatus = $('video-status'), vidOpen = $('vid-open');
+
+    function stopVideo() { vidBox.replaceChildren(); vidStatus.textContent = ''; }
+
+    function loadVideo() {
+      stopVideo();
+      if (!videoUrl) { vidStatus.textContent = 'لم يتم تحديد رابط فيديو بعد.'; return; }
       const yt = toYoutubeEmbed(videoUrl);
       if (yt) {
-        vidBox.innerHTML = `<iframe src="${yt}" title="شرح الملخص" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        const frame = document.createElement('iframe');
+        frame.src = yt;
+        frame.title = 'شرح الملخص';
+        frame.loading = 'lazy';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        vidBox.appendChild(frame);
       } else if (/\.mp4(\?|$)/i.test(videoUrl)) {
-        vidBox.innerHTML = `<video src="${encodePath(videoUrl)}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;"></video>`;
+        const video = document.createElement('video');
+        video.src = encodePath(videoUrl);
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        vidBox.appendChild(video);
       } else {
         vidStatus.textContent = 'يمكنك مشاهدة الفيديو من زر "فتح الفيديو".';
       }
-    } else {
-      vidStatus.textContent = 'لم يتم تحديد رابط فيديو بعد.';
     }
+
+    if (videoUrl) { vidOpen.href = videoUrl; vidOpen.hidden = false; }
+
+    btnPdf.addEventListener('click', () => {
+      sumPdfSec.hidden = false; sumVidSec.hidden = true;
+      btnPdf.classList.add('primary'); btnVid.classList.remove('primary');
+      stopVideo();
+      summary.start();
+    });
+    btnVid.addEventListener('click', () => {
+      sumPdfSec.hidden = true; sumVidSec.hidden = false;
+      btnVid.classList.add('primary'); btnPdf.classList.remove('primary');
+      loadVideo();
+    });
+
+    /* ---------- إعادة الرسم عند تغيير حجم الشاشة ---------- */
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { original.repaint(); summary.repaint(); }, 200);
+    });
+
+    setTab(tabFromHash(), false);
   })();
   </script>
 </body>
