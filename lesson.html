@@ -200,7 +200,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="index.html"><span class="brand-mark">⌂</span><span>University Hub</span></a>
-      <a class="back-link" href="subject.html?subject=genetics">العودة إلى Genetics →</a>
+      <a class="back-link" id="backLink" href="subject.html?subject=genetics">العودة إلى Genetics →</a>
     </div>
   </header>
 
@@ -292,7 +292,8 @@
   (function () {
     // بيانات الشابيترات: أضف شابيتراً جديداً بنسخ أحد الكتل وتغيير رقمه
     // أسماء المجلدات والملفات حساسة لحالة الأحرف على GitHub Pages
-    const CHAPTERS = {
+    const SUBJECTS = {
+      genetics: { name: 'Genetics', chapters: {
       '1': {
         title: 'Génétique des populations',
         pdf: 'resources/Genetics/Chapter 01/Génétique des populations.pdf',
@@ -328,13 +329,44 @@
         points: [],       // مثال: ['التمرين 1', 'فكرة الحل']
         glossary: []      // مثال: ['Mot français', 'الترجمة']
       }
+      } },
+
+      nutrition: { name: 'Nutrition', chapters: {
+      '1': {
+        title: 'Nutrition - Chapitre 1',   // غيّر العنوان
+        pdf: '',          // مثال: 'resources/Nutrition/Chapter 01/cours.pdf'
+        summaryPdf: '',   // مسار PDF الملخص
+        video: '',        // رابط فيديو الشرح
+        points: [],       // ['العنوان', 'الشرح']
+        glossary: []      // ['Mot français', 'الترجمة']
+      },
+      '2': {
+        title: 'Nutrition - Chapitre 2',
+        pdf: '', summaryPdf: '', video: '', points: [], glossary: []
+      },
+      '3': {
+        title: 'Nutrition - Chapitre 3',
+        pdf: '', summaryPdf: '', video: '', points: [], glossary: []
+      },
+      '4': {
+        title: 'Nutrition - Chapitre 4',
+        pdf: '', summaryPdf: '', video: '', points: [], glossary: []
+      }
+      } }
     };
 
     const $ = id => document.getElementById(id);
     const params = new URLSearchParams(window.location.search);
-    const chapterId = (params.get('chapter') || '1').trim();
-    const chapter = Object.prototype.hasOwnProperty.call(CHAPTERS, chapterId) ? CHAPTERS[chapterId] : CHAPTERS['1'];
-    const shownId = Object.prototype.hasOwnProperty.call(CHAPTERS, chapterId) ? chapterId : '1';
+    const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+    const subjectId = has(SUBJECTS, (params.get('subject') || '').trim().toLowerCase())
+      ? (params.get('subject') || '').trim().toLowerCase() : 'genetics';
+    const subjectInfo = SUBJECTS[subjectId];
+    const requested = (params.get('chapter') || '1').trim();
+    const shownId = has(subjectInfo.chapters, requested) ? requested : Object.keys(subjectInfo.chapters)[0];
+    const chapter = subjectInfo.chapters[shownId];
+
+    $('backLink').href = 'subject.html?subject=' + subjectId;
+    $('backLink').textContent = 'العودة إلى ' + subjectInfo.name + ' →';
 
     const title = chapter.title;
     const originalUrl = chapter.pdf.trim();
@@ -343,7 +375,7 @@
 
     document.title = title + ' | University Hub';
     $('lessonTitle').textContent = title;
-    $('lessonChip').textContent = chapter.label || ('Chapter ' + shownId.padStart(2, '0') + ' • Genetics');
+    $('lessonChip').textContent = chapter.label || ('Chapter ' + shownId.padStart(2, '0') + ' • ' + subjectInfo.name);
     if (chapter.originalLabel) {
       $('tab-original').textContent = chapter.originalLabel;
       document.querySelector('#panel-original .panel-title').textContent = chapter.originalLabel;
