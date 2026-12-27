@@ -36,8 +36,8 @@
   ];
 
   var INTERVALS = [0, 15, 30, 45, 60];   // بالدقائق (0 = إيقاف)
-  var DEFAULT_INTERVAL = 30;
-  var IDLE_LIMIT = 180;                  // ثوانٍ بلا نشاط تُوقف العدّ
+  var DEFAULT_INTERVAL = 15;
+  var IDLE_LIMIT = 300;                  // ثوانٍ (5 دقائق) بلا نشاط تُوقف العدّ
 
   /* ================= الإعدادات والتخزين ================= */
   var TEST = /[?&]remindtest=1/.test(location.search);
