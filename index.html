@@ -7,7 +7,7 @@
   <title>University Hub | بوابتك الجامعية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0f172a;
@@ -302,6 +302,78 @@
     }
     .notice p { color: var(--muted); font-size: 0.93rem; }
 
+
+    /* ---------- رسالة اليوم ---------- */
+    .daily-card {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 8px;
+      padding: 26px 22px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+    .daily-tag {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    .daily-text { margin: 12px 0 4px; font-size: 1.4rem; line-height: 2.1; color: var(--navy); }
+    .daily-text.quran { font-family: 'Amiri Quran', 'Cairo', serif; font-size: 1.55rem; }
+    .daily-src { font-size: 0.88rem; color: var(--muted); }
+
+    .daily-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .daily-modal[hidden] { display: none; }
+    .daily-box {
+      width: min(480px, 100%);
+      padding: 28px 24px 22px;
+      text-align: center;
+      color: #fff;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+      animation: daily-in 0.35s ease;
+    }
+    .daily-box .daily-tag { color: #e0f2fe; background: rgba(125, 211, 252, 0.2); border-color: rgba(125, 211, 252, 0.35); }
+    .daily-box .daily-text { color: #fff; }
+    .daily-box .daily-src { color: #bfdbfe; }
+    .daily-box h2 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 800; color: #dbeafe; }
+    .daily-close {
+      margin-top: 16px;
+      padding: 10px 26px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--blue-dark);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @keyframes daily-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .daily-box { animation: none; } }
+
     /* ---------- Footer ---------- */
     footer {
       margin-top: 40px;
@@ -381,6 +453,14 @@
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <div class="daily-card" id="dailyCard" hidden>
+        <span class="daily-tag" id="dailyCardTag"></span>
+        <p class="daily-text" id="dailyCardText"></p>
+        <p class="daily-src" id="dailyCardSrc"></p>
+      </div>
+    </div>
 
     <section class="section" id="departments">
       <div class="container">
@@ -470,6 +550,16 @@
     </div>
   </footer>
 
+  <div class="daily-modal" id="dailyModal" role="dialog" aria-modal="true" aria-labelledby="dailyTitle" hidden>
+    <div class="daily-box">
+      <h2 id="dailyTitle">رسالة اليوم</h2>
+      <span class="daily-tag" id="dailyTag"></span>
+      <p class="daily-text" id="dailyText"></p>
+      <p class="daily-src" id="dailySrc"></p>
+      <button class="daily-close" id="dailyClose" type="button">جزاك الله خيراً</button>
+    </div>
+  </div>
+
   <script>
     // البحث
     const searchInput = document.getElementById('searchInput');
@@ -513,6 +603,86 @@
     sections.forEach(s => s && observer.observe(s));
 
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+  // رسالة اليوم: تتغير كل يوم (ذكر ← آية ← دعاء) وتظهر مرة عند أول دخول في اليوم
+  (function () {
+    var DAILY = [
+      { label: 'ذكر اليوم', type: 'adhkar', list: [
+        { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', src: 'متفق عليه' },
+        { text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', src: 'متفق عليه' },
+        { text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', src: 'رواه أبو داود والترمذي' },
+        { text: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', src: 'رواه مسلم' },
+        { text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', src: 'متفق عليه' },
+        { text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', src: 'رواه أبو داود والترمذي' },
+        { text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', src: '' }
+      ] },
+      { label: 'آية اليوم', type: 'quran', list: [
+        { text: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', src: 'الرعد: 28' },
+        { text: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ', src: 'البقرة: 152' },
+        { text: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا', src: 'الشرح: 5-6' },
+        { text: 'يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ', src: 'المجادلة: 11' },
+        { text: 'قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ', src: 'الزمر: 9' },
+        { text: 'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ', src: 'الطلاق: 3' },
+        { text: 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا', src: 'البقرة: 286' },
+        { text: 'وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ', src: 'النجم: 39' },
+        { text: 'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ', src: 'البقرة: 153' },
+        { text: 'وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ', src: 'الضحى: 5' },
+        { text: 'وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ', src: 'هود: 88' }
+      ] },
+      { label: 'دعاء اليوم', type: 'dua', list: [
+        { text: 'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي', src: 'طه: 25-26' },
+        { text: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', src: 'طه: 114' },
+        { text: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا', src: 'رواه الترمذي وابن ماجه' },
+        { text: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', src: 'البقرة: 201' },
+        { text: 'رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا', src: 'البقرة: 286' },
+        { text: 'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا', src: 'رواه ابن حبان' },
+        { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', src: 'رواه ابن ماجه' },
+        { text: 'رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا', src: 'الكهف: 10' },
+        { text: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ', src: 'رواه أبو داود والنسائي' }
+      ] }
+    ];
+
+    // رقم اليوم بالتوقيت المحلي للمستخدم: الرسالة تتبدّل عند منتصف الليل عنده
+    var now = new Date();
+    var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    var cat = DAILY[day % 3];
+    var item = cat.list[Math.floor(day / 3) % cat.list.length];
+
+    function $(id) { return document.getElementById(id); }
+    function fill(prefix) {
+      $(prefix + 'Tag').textContent = cat.label;
+      var t = $(prefix + 'Text');
+      t.textContent = item.text;
+      t.className = 'daily-text' + (cat.type === 'quran' ? ' quran' : '');
+      $(prefix + 'Src').textContent = item.src;
+    }
+
+    // البطاقة الثابتة في الصفحة
+    fill('dailyCard');
+    $('dailyCard').hidden = false;
+
+    // النافذة: مرة واحدة في اليوم
+    var KEY = 'uh_daily_seen';
+    var seen = null;
+    try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (seen === String(day)) return;
+
+    var modal = $('dailyModal'), closeBtn = $('dailyClose');
+    fill('daily');
+    modal.hidden = false;
+    closeBtn.focus();
+
+    function close() {
+      modal.hidden = true;
+      try { localStorage.setItem(KEY, String(day)); } catch (e) {}
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', onKey);
+  })();
   </script>
 </body>
 </html>
